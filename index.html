@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <div id="ban"><div id="bA"></div><div id="bB"></div></div><div id="toast" role="status"></div>
 <button id="wing" aria-label="Manobra"><svg class="r" viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="48"/><circle id="ring" cx="52" cy="52" r="48" pathLength="100"/></svg><span id="knob"></span></button>
 <section class="pan" id="load"><h1>FLYZ</h1><p>Aquecendo as asas</p><div><i id="ldF"></i></div></section>
-<section class="pan" id="title" hidden><div id="bar"></div><div id="logo"><h1>FLYZ</h1><p data-t="tag"></p></div><div id="start"><div class="heroes"></div><button class="big go" id="wake" data-t="wake"></button><button class="big go" id="go" data-t="start" hidden></button><button class="big alt" id="mates" data-t="coop.friends" hidden></button><small data-t="how"></small><small class="mvT"></small></div></section>
+<section class="pan" id="title" hidden><div id="bar"></div><div id="logo"><h1>FLYZ</h1><p data-t="tag"></p></div><div id="start"><div class="heroes"></div><button class="big go" id="wake" data-t="wake"></button><button class="big go" id="go" data-t="start" hidden></button><button class="big alt" id="mates" data-t="coop.friends" hidden></button><small class="dk-touch" data-t="how"></small><small class="dk-desk" data-t="how.desk"></small><small class="mvT"></small></div></section>
 <section class="pan shade" id="pause" hidden><div class="sheet"><h2 data-t="pause"></h2><button class="big go" id="res" data-t="resume"></button><div class="heroes"></div><div class="two"><button class="big alt" id="pSnd" data-t="sound"></button><button class="big alt" id="pSet" data-t="settings"></button></div><button class="big alt" id="fullP"></button><button class="big alt" id="home" data-t="home"></button></div></section>
 <section class="pan shade" id="setP" hidden><div class="sheet"><h2 data-t="settings"></h2><button class="big alt" id="inv"></button><button class="big alt" id="sideP"></button><button class="big alt" id="flo"></button><div id="sizeP" role="group"><button data-s="small"></button><button data-s="medium"></button><button data-s="large"></button></div><button class="big alt" id="full"></button><button class="big go close" data-t="close"></button></div></section>
 <section class="pan shade" id="sndP" hidden><div class="sheet"><h2 data-t="sound"></h2><div class="vol"><label for="musicR"><span data-t="music"></span> <span id="musicN"></span></label><button id="musicB"></button><input type="range" id="musicR" min="0" max="100" step="5"></div><div class="vol"><label for="sfxR"><span data-t="sfx"></span> <span id="sfxN"></span></label><button id="sfxB"></button><input type="range" id="sfxR" min="0" max="100" step="5"></div><button class="big go close" data-t="close"></button></div></section>
@@ -4416,6 +4416,59 @@ function TopBar(el,o={}){
   words();setSize(load('size'));if(o.side)setSide(load('side'));let wide=0;new ResizeObserver(()=>{if(el.clientWidth!=wide){wide=el.clientWidth;fit()}}).observe(el);document.fonts?.ready.then(fit);return bar}
 
 </script>
+<script>/* Desktop controls, Cartridge part */
+/* Desktop controls: a keyboard and mouse layer over a phone game's own buttons. No libraries. (Cartridge part, parts/desktop-controls)
+   A key does exactly what a finger on that button would do, so a button that is hidden, off or moved elsewhere needs no code here.
+   Key labels show only while a keyboard or a mouse is in use. A touch takes them away, so the phone game looks the same.
+   const desk = Desktop({keys, names, spots}): see README.md. */
+function Desktop(o={}){
+  const root=document.documentElement,NAMES={Space:'Space',Escape:'Esc',Enter:'Enter',ShiftLeft:'Shift',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',...o.names};
+  const word=c=>NAMES[c]||c.replace(/^(Key|Digit)/,''),find=q=>typeof q=='string'?document.querySelector(q):q;
+  if(!document.getElementById('dk-css')){const s=document.createElement('style');s.id='dk-css';s.textContent=`
+html.desk .dk-touch,html:not(.desk) .dk-desk{display:none!important}
+.dk-l{position:fixed;left:0;top:0;z-index:2147483000;display:flex;gap:4px;pointer-events:none;user-select:none;-webkit-user-select:none}
+.dk-l i{min-width:24px;padding:1px 6px 2px;box-sizing:border-box;border-radius:6px;background:#fff8e8;color:#1b1610;box-shadow:0 2px 0 #1b1610,0 0 0 1.5px #1b1610;font:700 16px/20px system-ui,sans-serif;text-align:center;white-space:nowrap}`;document.head.append(s)}
+  // only what a finger could press right now
+  const usable=e=>!!e&&!e.disabled&&e.getClientRects().length>0&&(s=>s.visibility!='hidden'&&s.pointerEvents!='none')(getComputedStyle(e));
+  const targets=v=>Array.isArray(v)?v:[v],query=t=>t?.hold||t;
+  const pick=v=>{for(const t of targets(v)){if(typeof t=='function')return{run:t};const e=find(query(t));if(usable(e))return{e,hold:!!t.hold}}return null};
+  const map=()=>o.keys?.()||{};
+  /* a held key is a finger that stays on the button: pointer down now, pointer up when the key comes up */
+  let finger=900;const down=new Map(),say=(e,type,id)=>{const r=e.getBoundingClientRect();e.dispatchEvent(new PointerEvent(type,{pointerId:id,pointerType:'mouse',isPrimary:false,bubbles:true,cancelable:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2}))};
+  const lift=(code,type='pointerup')=>{const d=down.get(code);down.delete(code);if(d?.e)say(d.e,type,d.id)},letGo=()=>{for(const c of[...down.keys()])lift(c,'pointercancel')};
+  const typing=e=>{const t=e.target;if(!t?.matches)return false;if(t.matches('input[type=range]'))return /^(Arrow|Home|End|Page)/.test(e.code);return t.matches('input:not([type=button],[type=checkbox],[type=radio]),textarea,select,[contenteditable]')&&e.code!='Escape'};
+  addEventListener('keydown',e=>{
+    if(!e.code||typing(e))return;if(!e.ctrlKey&&!e.metaKey&&!e.altKey)use(true);else return;
+    const v=map()[e.code];if(!v)return;
+    const a=document.activeElement;if(e.code=='Enter'&&a?.matches?.('button:focus-visible,a:focus-visible')&&usable(a))return; // a button reached with Tab keeps its own Enter
+    e.preventDefault();if(e.repeat||down.has(e.code))return;
+    const p=pick(v);down.set(e.code,{});if(!p)return;
+    if(p.run)p.run(e);else if(p.hold){const id=++finger;down.set(e.code,{e:p.e,id});say(p.e,'pointerdown',id)}else p.e.click();
+    mark()},true);
+  addEventListener('keyup',e=>{if(!down.has(e.code))return;e.preventDefault();lift(e.code);mark()},true);
+  addEventListener('blur',letGo);document.addEventListener('visibilitychange',()=>document.hidden&&letGo());
+  /* which device is in use: a computer starts with the labels on; a finger turns them off, a key or a mouse turns them on */
+  const desk={on:false,lift:letGo,names(n){Object.assign(NAMES,n);mark()}};
+  function use(v){if(v==desk.on)return;desk.on=v;root.classList.toggle('desk',v);mark();if(v)requestAnimationFrame(follow);o.change?.(v)}
+  addEventListener('pointerdown',e=>{if(e.isTrusted)use(e.pointerType=='mouse')},true);
+  addEventListener('pointermove',e=>{if(e.isTrusted&&e.pointerType=='mouse'&&(e.movementX||e.movementY))use(true)},true);
+  /* labels: their own layer over the page, outside the body, so a button's style, text or overflow never touches them */
+  const label=(...w)=>{const el=document.createElement('div');el.className='dk-l';el.setAttribute('aria-hidden','true');el.setAttribute('translate','no');el.append(...w.map(x=>Object.assign(document.createElement('i'),{textContent:x})));root.append(el);return el};
+  const spots=(o.spots||[]).map(s=>({...s,words:''})),shown=new Map; // button -> {el, word}
+  const seen=e=>{const r=e.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return!!h&&(e.contains(h)||h.contains(e))}; // not under a panel, not scrolled away
+  function mark(){const now=new Map;
+    if(desk.on)for(const[code,v]of Object.entries(map())){const p=pick(v);if(p?.e&&!now.has(p.e)&&seen(p.e))now.set(p.e,word(code))} // the first key written for a button is the one shown
+    for(const[e,l]of shown)if(now.get(e)!=l.word){l.el.remove();shown.delete(e)}
+    for(const[e,w]of now)if(!shown.has(e))shown.set(e,{el:label(w),word:w});
+    for(const s of spots){const w=s.keys.map(word).join();if(s.words!=w){s.el?.remove();s.el=label(...s.keys.map(word));s.words=w}}
+    place()}
+  function place(){for(const[e,{el}]of shown){const r=e.getBoundingClientRect(),out=r.width<50?14:6;el.style.transform=`translate(${Math.max(3,Math.round(r.x-out))}px,${Math.max(3,Math.round(r.y-out))}px)`} // further out on a small button, so its picture stays visible
+    for(const s of spots){const at=desk.on&&s.at();s.el.style.display=at?'':'none';if(at)s.el.style.transform=`translate(${Math.round(at.x)}px,${Math.round(at.y)}px) translate(-50%,-50%)`}}
+  let next=0;const follow=t=>{if(!desk.on)return;requestAnimationFrame(follow);if(t>=next){next=t+150;mark()}else place()};
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches)use(true);
+  return desk}
+
+</script>
 <script>/* Numbers and texts */
 const N={
   "player": {"speed": 42, "burst": 76, "yaw": 1.75, "pitch": 1.55, "hp": 100, "range": 120, "cone": 0.15, "rate": 10, "damage": 1, "bulletSpeed": 260, "healAfter": 3, "healPerSecond": 11},
@@ -4438,7 +4491,7 @@ const TEXTS={
   "pt": {
     "code": "PT", "language": "Idioma", "right": "Joystick: direita", "left": "Joystick: esquerda", "size": "Tamanho", "small": "Pequeno", "medium": "Médio", "large": "Grande", "settings": "Ajustes", "sound": "Som",
     "wake": "Toque para acordar o esquadrão", "start": "Decolar", "tag": "Guerra aérea no quintal",
-    "how": "O joystick pilota e a arma dispara sozinha. No outro joystick, segure para acelerar e toque para:",
+    "how": "O joystick pilota e a arma dispara sozinha. No outro joystick, segure para acelerar e toque para:", "how.desk": "Voe com o mouse ou com WASD, e a arma dispara sozinha. Segure Espaço ou o botão do mouse para acelerar, e toque para:",
     "hero.mosquito": "Mosquito", "hero.house": "Doméstica", "hero.bottle": "Varejeira", "hero.drain": "De ralo", "hero.pick": "Escolha sua mosca",
     "move.mosquito": "Azucrinar: gruda no inimigo voador mais próximo por alguns segundos. O joystick ajusta a rota.", "move.house": "Giro: as balas não acertam durante o giro.", "move.bottle": "Queda brusca: despenca de repente. Ela para no ar quando você solta o joystick.", "move.drain": "Despercebida: fica invisível por alguns segundos.",
     "noPrey": "Ninguém por perto para azucrinar",
@@ -4459,7 +4512,7 @@ const TEXTS={
   "en": {
     "code": "EN", "language": "Language", "right": "Joystick: right", "left": "Joystick: left", "size": "Interface size", "small": "Small", "medium": "Medium", "large": "Large", "settings": "Settings", "sound": "Sound",
     "wake": "Tap to wake the squadron", "start": "Take off", "tag": "Air war in the backyard",
-    "how": "The joystick flies and your gun fires by itself. On the other joystick, hold to speed up and tap for:",
+    "how": "The joystick flies and your gun fires by itself. On the other joystick, hold to speed up and tap for:", "how.desk": "Fly with the mouse or with WASD, and your gun fires by itself. Hold Space or the mouse button to speed up, and tap for:",
     "hero.mosquito": "Mosquito", "hero.house": "House fly", "hero.bottle": "Bottle fly", "hero.drain": "Drain fly", "hero.pick": "Pick your fly",
     "move.mosquito": "Harass: sticks to the closest flying enemy for a few seconds. The joystick adjusts your route.", "move.house": "Barrel roll: bullets miss you while you roll.", "move.bottle": "Big Drop: suddenly plummets. It stops in midair when you let go of the joystick.", "move.drain": "Unnoticed: invisible for a few seconds.",
     "noPrey": "Nobody around to harass",
@@ -5010,7 +5063,7 @@ const UI={hit(){cue.hit=.12},kill(){cue.kill=.45},hurt(at){cue.arcs.push({at:at?
 let shown='load',back=null;function show_(id){for(const e of document.querySelectorAll('.pan'))e.hidden=e.id!=id;shown=id;document.body.classList.toggle('fly',!id);if(!id){size()}else{lift();$(id).querySelector('button.go')?.focus({preventScroll:true})}}
 function pause(v){if(v&&(G.mode!='play'&&G.mode!='down'||shown))return;paused=v&&!coop();if(v)engines.own(false,0,0),engines.foe(0,0,1),show_('pause');else show_(null)}
 function open_(id){back=shown;sfx.tap();show_(id)}
-function words(){document.documentElement.lang=lang=='pt'?'pt-BR':'en';for(const e of document.querySelectorAll('[data-t]'))e.textContent=T(e.dataset.t);bar.code(T('code'));bar.text(Object.fromEntries(['language','right','left','size','small','medium','large','settings','sound'].map(k=>[k,T(k)])));sayOptions();sayHeroes();sayVolumes();if(typeof fsNone!='undefined')sayFull();if(shown=='end')UI.end(G.lastWon);if(typeof COOP!='undefined')COOP.say()}
+function words(){desk.names({Space:lang=='pt'?'Espaço':'Space'});document.documentElement.lang=lang=='pt'?'pt-BR':'en';for(const e of document.querySelectorAll('[data-t]'))e.textContent=T(e.dataset.t);bar.code(T('code'));bar.text(Object.fromEntries(['language','right','left','size','small','medium','large','settings','sound'].map(k=>[k,T(k)])));sayOptions();sayHeroes();sayVolumes();if(typeof fsNone!='undefined')sayFull();if(shown=='end')UI.end(G.lastWon);if(typeof COOP!='undefined')COOP.say()}
 function sayOptions(){$('inv').textContent=T(invert?'inverted':'invert');$('flo').textContent=T(floaty?'floatOn':'floatOff');$('sideP').textContent=T(lefty?'left':'right');for(const b of document.querySelectorAll('#sizeP button')){b.textContent=T(b.dataset.s);b.setAttribute('aria-pressed',bar.now.size==b.dataset.s)}}
 /* the four heroes: a row to pick from, on the first screen, in the pause menu and with friends */
 const MV={harass:'<circle cx="32" cy="32" r="17"/><path d="M32 6v14M32 44v14M6 32h14M44 32h14"/>',roll:'<path d="M50 40A20 20 0 1 1 50 23"/><path d="M52 8v16H36"/>',drop:'<path d="M14 8h36M32 20v34M17 40l15 15 15-15"/>',hide:'<path d="M6 32c13-20 39-20 52 0-13 20-39 20-52 0z"/><circle cx="32" cy="32" r="6"/><path d="M12 54L52 10"/>'},icon=h=>`<svg class="mv" viewBox="0 0 64 64" aria-hidden="true">${MV[N.heroes[h].move]}</svg>`;
@@ -5020,17 +5073,24 @@ const vol={music:1,sfx:1},was={music:1,sfx:1};function sayVolumes(){for(const k 
 function setVol(k,v){vol[k]=v;if(v)was[k]=v;Juice.volume(k,v);keep.set(k,v);sayVolumes()}
 function size(){W=innerWidth;H=innerHeight;const d=Math.min(devicePixelRatio||1,2);hud.width=W*d;hud.height=H*d;c2.setTransform(d,0,0,d,0,0);gl.setPixelRatio(Math.min(devicePixelRatio||1,quality[Q]));gl.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();document.body.classList.toggle('low',H<430);document.body.classList.toggle('big3',H<430&&ui>1)}
 /* joystick */
+/* desktop (Guilherme 2026-12-29): the mouse steers by how far it is from the middle of the screen, and its button is the maneuver joystick. A steering key takes over until the mouse really moves again.
+   Dragging the drawn joystick with the mouse still works */
+let mouse=null,moved=0,click=null;const aim=e=>{if(shown||paused)return;moved+=Math.abs(e.movementX)+Math.abs(e.movementY);if(!mouse&&moved<40)return;const r=Math.min(W,H)*.34,dx=(e.clientX-W/2)/r,dy=(e.clientY-H/2)/r,d=Math.hypot(dx,dy),k=d<.1?0:Math.min(1,(d-.1)/.9)/d;mouse={dx:dx*k,dy:dy*k}};
+const onJoy=e=>{const j=joyHome();return Math.hypot(e.clientX-j.x,e.clientY-j.y)<=j.r};
 const RJ=()=>58*Math.max(.9,ui);let stick=null;const joyHome=()=>{const r=RJ();return{x:lefty?r+26*ui:W-r-26*ui,y:H-r-30*ui,r}},joy=()=>stick?.at?{...stick.at,r:RJ()}:joyHome();
 const inCorner=(x,y)=>floaty&&(lefty?x<W*.5:x>W*.5)&&y>H*.3,landAt=(x,y)=>{const e=RJ()+8;return{x:clamp(x,e,W-e),y:clamp(y,e,H-e)}};
 function push(x,y){const j=joy();let dx=(x-j.x)/j.r,dy=(y-j.y)/j.r;const d=Math.hypot(dx,dy);if(d>1){dx/=d;dy/=d}stick.dx=dx;stick.dy=dy}
-hud.addEventListener('pointerdown',e=>{Juice.start();if(shown||paused)return;const x=e.clientX,y=e.clientY,j=joyHome();if(!stick&&(inCorner(x,y)||Math.hypot(x-j.x,y-j.y)<=j.r*1.4)){try{hud.setPointerCapture(e.pointerId)}catch{}stick={id:e.pointerId,dx:0,dy:0,at:floaty?landAt(x,y):null};push(x,y)}});
-hud.addEventListener('pointermove',e=>{if(stick?.id==e.pointerId)push(e.clientX,e.clientY)});const drop=e=>{if(stick?.id==e.pointerId)stick=null};for(const n of['pointerup','pointercancel','lostpointercapture'])hud.addEventListener(n,drop);
+hud.addEventListener('pointerdown',e=>{Juice.start();if(shown||paused)return;if(e.pointerType=='mouse'&&e.isTrusted&&!onJoy(e)){if(e.button==0){try{hud.setPointerCapture(e.pointerId)}catch{}click=e.pointerId;wingDown(e.timeStamp)}return}const x=e.clientX,y=e.clientY,j=joyHome();if(!stick&&(inCorner(x,y)||Math.hypot(x-j.x,y-j.y)<=j.r*1.4)){try{hud.setPointerCapture(e.pointerId)}catch{}stick={id:e.pointerId,dx:0,dy:0,at:floaty?landAt(x,y):null};push(x,y)}});
+hud.addEventListener('pointermove',e=>{if(stick?.id==e.pointerId)push(e.clientX,e.clientY);else if(e.pointerType=='mouse'&&!stick)aim(e)});for(const n of['pointerup','pointercancel'])hud.addEventListener(n,e=>{if(click==e.pointerId){click=null;wingUp(n=='pointerup',e.timeStamp)}});const drop=e=>{if(stick?.id==e.pointerId)stick=null};for(const n of['pointerup','pointercancel','lostpointercapture'])hud.addEventListener(n,drop);
 /* maneuver joystick: a tap is the signature move, holding it is the burst */
 let press=null;const wingDown=at=>{if(press||shown)return;press={t:0,on:false,at};$('wing').classList.add('down')},wingUp=(ok,at)=>{if(!press)return;if(ok&&(at-press.at)/1000<N.wing.tap+.04)move();press=null;input.hold=false;$('wing').classList.remove('down')};
 {const b=$('wing');b.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});b.addEventListener('pointerdown',e=>{Juice.start();try{b.setPointerCapture(e.pointerId)}catch{}b.dataset.id=e.pointerId;wingDown(e.timeStamp)});const end=ok=>e=>{if(b.dataset.id==e.pointerId)wingUp(ok,e.timeStamp)};b.addEventListener('pointerup',end(true));b.addEventListener('pointercancel',end(false));b.addEventListener('lostpointercapture',end(false));b.addEventListener('contextmenu',e=>e.preventDefault())}
-function lift(){stick=null;wingUp(false);for(const k in keys)keys[k]=0}
-const keys={};addEventListener('keydown',e=>{if(e.code=='Escape'||e.code=='KeyP'){if(!shown)pause(true);else if(shown=='pause')pause(false);return}if(shown||e.repeat)return;keys[e.code]=1;if(e.code=='Space'){e.preventDefault();wingDown(e.timeStamp)}});addEventListener('keyup',e=>{keys[e.code]=0;if(e.code=='Space')wingUp(true,e.timeStamp)});
-function read(dt){let x=stick?.dx||0,y=-(stick?.dy||0);if(keys.KeyA||keys.ArrowLeft)x-=1;if(keys.KeyD||keys.ArrowRight)x+=1;if(keys.KeyW||keys.ArrowUp)y+=1;if(keys.KeyS||keys.ArrowDown)y-=1;input.x=clamp(x,-1,1);input.y=clamp(invert?-y:y,-1,1);if(press){press.t+=dt;if(press.t>=N.wing.tap)press.on=input.hold=true}}
+function lift(){stick=mouse=click=null;moved=0;desk.lift();wingUp(false);for(const k in keys)keys[k]=0}
+const keys={},STEER=/^(Key[WASD]|Arrow)/;addEventListener('keydown',e=>{if(shown||e.repeat)return;keys[e.code]=1;if(STEER.test(e.code)){mouse=null;moved=0}});addEventListener('keyup',e=>{keys[e.code]=0});
+/* keys press the same buttons (Cartridge part desktop-controls) */
+const DONE={Enter:'.pan:not([hidden]) .close',Escape:'.pan:not([hidden]) .close'},desk=Desktop({keys:()=>({title:{Enter:['#wake','#go']},pause:{Enter:'#res',Escape:'#res',KeyP:'#res'},setP:DONE,sndP:DONE,coopP:{Enter:'#cGo',Escape:'#cBack'},end:{Enter:'#again',Escape:'#home2'}})[shown]||(shown?{}:{Space:{hold:'#wing'},Escape:'#pz',KeyP:'#pz'}),
+  spots:[{keys:['KeyW','KeyA','KeyS','KeyD'],at:()=>{if(shown||G.mode!='play')return null;const j=joyHome();return{x:j.x,y:j.y+j.r}}}]});
+function read(dt){const s=stick||mouse;let x=s?.dx||0,y=-(s?.dy||0);if(keys.KeyA||keys.ArrowLeft)x-=1;if(keys.KeyD||keys.ArrowRight)x+=1;if(keys.KeyW||keys.ArrowUp)y+=1;if(keys.KeyS||keys.ArrowDown)y-=1;input.x=clamp(x,-1,1);input.y=clamp(invert?-y:y,-1,1);if(press){press.t+=dt;if(press.t>=N.wing.tap)press.on=input.hold=true}}
 /* instruments drawn over the yard */
 const INK='#fff4dc',GOLD='#ffd23c',RED='#ff3a24',DARK='rgba(28,24,38,.62)';const spot=V();
 function line(w,c,draw){for(const[k,s]of[[w+3,DARK],[w,c]]){c2.lineWidth=k;c2.strokeStyle=s;c2.beginPath();draw();c2.stroke()}}
@@ -5048,7 +5108,7 @@ function instruments(dt){c2.clearRect(0,0,W,H);if(shown&&shown!='pause'||G.mode=
     const a=screen(V().copy(F(P.q)).multiplyScalar(80).add(P.pos)),lock=!!P.target,r=(lock?19:24)*k+(P.flash>0?3:0),col=lock?GOLD:INK;line(lock?3.2:2.6,col,()=>{for(let i=0;i<4;i++){const t=i*Math.PI/2+Math.PI/4;c2.moveTo(a.x+Math.cos(t-.55)*r,a.y+Math.sin(t-.55)*r);c2.arc(a.x,a.y,r,t-.55,t+.55)}});c2.beginPath();c2.arc(a.x,a.y,3*k,0,7);c2.lineWidth=3;c2.strokeStyle=DARK;c2.stroke();c2.fillStyle=col;c2.fill();
     if(cue.hit>0||cue.kill>0){const big=cue.kill>0,q=(big?13:7)*k,o=(big?26:13)*k;line(big?4.4:2.8,big?RED:'#fff',()=>{for(const[u,v]of[[1,1],[-1,1],[1,-1],[-1,-1]]){c2.moveTo(a.x+u*o,a.y+v*o);c2.lineTo(a.x+u*(o+q),a.y+v*(o+q))}})}
     for(const h of cue.arcs){let t=-Math.PI/2;if(h.at){const v=V().subVectors(h.at,P.pos).applyQuaternion(TQ.copy(cam.quaternion).invert());t=Math.atan2(v.x,-v.z)-Math.PI/2}c2.globalAlpha=Math.min(1,h.t*1.6);c2.lineWidth=11*k;c2.strokeStyle=RED;c2.beginPath();c2.arc(cx,cy,Math.min(W,H)*.32,t-.33,t+.33);c2.stroke();c2.globalAlpha=1}}
-  if(G.mode=='play'){const j=joy(),on=!!stick;c2.globalAlpha=on?1:.75;c2.beginPath();c2.arc(j.x,j.y,j.r,0,7);c2.fillStyle='rgba(28,24,38,.4)';c2.fill();c2.lineWidth=2.5;c2.strokeStyle='rgba(255,244,220,.6)';c2.stroke();const kx=j.x+(stick?.dx||0)*j.r*.62,ky=j.y+(stick?.dy||0)*j.r*.62;c2.beginPath();c2.arc(kx,ky,j.r*.42,0,7);c2.fillStyle=on?GOLD:INK;c2.fill();c2.lineWidth=2;c2.strokeStyle=DARK;c2.stroke();c2.globalAlpha=1}}
+  if(G.mode=='play'){const j=joy(),on=!!stick;c2.globalAlpha=on?1:.75;c2.beginPath();c2.arc(j.x,j.y,j.r,0,7);c2.fillStyle='rgba(28,24,38,.4)';c2.fill();c2.lineWidth=2.5;c2.strokeStyle='rgba(255,244,220,.6)';c2.stroke();const s=stick||mouse,kx=j.x+(s?.dx||0)*j.r*.62,ky=j.y+(s?.dy||0)*j.r*.62;c2.beginPath();c2.arc(kx,ky,j.r*.42,0,7);c2.fillStyle=on?GOLD:INK;c2.fill();c2.lineWidth=2;c2.strokeStyle=DARK;c2.stroke();c2.globalAlpha=1}}
 let seen='';function panel(dt){for(const k of['hit','kill','huntT'])cue[k]-=dt;for(const h of cue.arcs)h.t-=dt;cue.arcs=cue.arcs.filter(h=>h.t>0);if(cue.toastT>0&&(cue.toastT-=dt)<=0)$('toast').classList.remove('on');if(cue.banT>0&&(cue.banT-=dt)<=0)$('ban').className='';
   const w=N.waves[G.wave],B=G.beetle,guns=G.guns.filter(g=>g.hp>0).length,flies=G.foes.length+G.toCome,key=[Math.ceil(P.hp),flies,guns,B&&Math.ceil(B.hp),lang,Math.round(P.energy*60),P.tired,P.hero,Math.round(P.cool*12),busy()].join();if(key==seen)return;seen=key;$('hpF').style.width=P.hp/N.player.hp*100+'%';$('hp').classList.toggle('bad',P.hp<30);$('oF').hidden=!flies;$('oF').textContent=T('flies')+' '+flies;$('oG').hidden=!guns;$('oG').textContent=T('guns')+' '+guns;$('boss').hidden=!B;if(B)$('bossF').style.width=Math.max(0,B.hp)/N.beetle.hp*100+'%';$('ring').style.strokeDashoffset=100*(1-P.energy);$('knob').style.setProperty('--c',100*(1-P.cool/((mine().cool||1)+(mine().move=='hide'?mine().time:0)))+'%');$('wing').classList.toggle('on',busy());$('wing').classList.toggle('cost',!mine().cool||P.tired);$('wing').classList.toggle('off',P.tired||!canMove())}
 
