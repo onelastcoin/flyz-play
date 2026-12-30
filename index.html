@@ -28,6 +28,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #wing{position:fixed;left:22px;bottom:calc(26px + var(--safe-b));width:112px;height:112px;padding:0;border-radius:50%;background:#1c264066;zoom:max(.9,var(--z));display:none;place-items:center;touch-action:none}.fly #wing{display:grid}.lefty #wing{left:auto;right:22px}
 #wing svg.r{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}#wing svg.r circle{fill:none;stroke-width:6}#wing .bg{stroke:#fff4dc33}#ring{stroke:var(--gold);stroke-dasharray:100}
 #knob{--c:100%;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;border:2px solid #1c2838;background:conic-gradient(var(--ink) var(--c),#8b93a0 0)}#knob svg{width:44px;height:44px;color:#1c2838}#wing.down #knob,#wing.on #knob{background:var(--gold)}#wing.off #knob svg{opacity:.45}#wing.off.cost #ring{stroke:var(--red)}
+#pull{fill:var(--ink);opacity:0;transition:opacity .15s}#wing.fast #pull{opacity:.95}#wing.ace #pull{opacity:0}#knob{position:relative}#timer{position:absolute;inset:-4px;border-radius:50%;border:6px solid var(--ink);display:none;pointer-events:none}#wing.ace #timer{display:block}#wing.now #timer{border-color:#5dff8a}#wing.now #knob{background:#5dff8a}
+#hp.yum{animation:yum .7s}#hp.yum #hpF{animation:yumF .9s}@keyframes yum{30%{transform:skewX(-14deg) scale(1.12,1.5)}}@keyframes yumF{0%,70%{background:#ff7fb8}}#toast.yum{background:#d8307f}#toast.good{background:#1f8f4a}
 .mv *{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .heroes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:8px;background:#1c2838e6}.heroes button{min-height:62px;padding:4px 0;border-radius:5px;background:none;font-size:17px;line-height:1;display:grid;justify-items:center;align-content:center;gap:3px}.heroes svg{width:28px;height:28px}.heroes button[aria-pressed=true]{background:var(--gold);color:#2a1d08}#title .heroes{margin-bottom:12px}#start .mvT{margin-top:2px;font-weight:800}
 #wing.pop{animation:pop .32s}#wing.nope{animation:nope .25s}@keyframes pop{45%{transform:scale(1.16)}}@keyframes nope{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -38,7 +40,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .big{display:block;width:100%;min-height:60px;padding:8px 18px;border-radius:6px;background:var(--gold);color:#2a1d08;font-size:26px;font-weight:800;line-height:1.05;box-shadow:0 5px 0 #a87708}.big:active{transform:translateY(4px);box-shadow:0 1px 0 #a87708}.alt{background:var(--blue);color:var(--ink);box-shadow:0 5px 0 #12304a;font-size:22px;min-height:54px}.alt:active{box-shadow:0 1px 0 #12304a}
 #title{justify-content:space-between;background:linear-gradient(#1c283800 45%,#1c2838b8 82%)}.low #title{background:linear-gradient(90deg,#1c283800 45%,#1c2838b0)}#logo{margin:auto 0 0;text-shadow:0 3px 0 #1c2838,0 0 26px #1c2838aa}#logo h1{margin:0;font:900 clamp(104px,34vw,190px)/.8 "Big Shoulders Stencil Display","Barlow Condensed",sans-serif;transform:skewX(-9deg);transform-origin:0 100%;letter-spacing:-.01em}#logo p{margin:14px 0 0;font-size:26px;font-weight:800;line-height:1.05}
 #start{max-width:440px;margin:16px 0 0;width:100%}#start small{display:block;margin-top:16px;font-size:18px;line-height:1.28;font-weight:600;text-shadow:0 1px 2px #1c2838,0 0 7px #1c2838,0 0 2px #1c2838}
-.low #title{display:grid;grid-template-columns:1fr minmax(0,370px);grid-template-rows:auto 1fr;column-gap:20px}.low #bar{grid-column:1/-1}.low #logo{align-self:end}.low #logo h1{font-size:clamp(90px,36vh,170px)}.low #start{align-self:end;margin:0}.low #start small{margin-top:12px;font-size:17px}.low .tb-col{flex-direction:row;width:auto}.low .tb-b{width:62px}
+.low #title{display:grid;grid-template-columns:1fr minmax(0,370px);grid-template-rows:auto 1fr;column-gap:20px}.low #bar{grid-column:1/-1}.low #logo{align-self:end}.low #logo h1{font-size:clamp(90px,36vh,170px)}.low #start{align-self:end;margin:0}.low #start small{margin-top:12px;font-size:17px}.low #start .mvT{margin-top:3px}@media(max-height:680px) and (orientation:portrait){#logo h1{font-size:27vw}#logo p{margin-top:8px;font-size:22px}#start{margin-top:10px}#start small{margin-top:10px;font-size:17px}}.low .tb-col{flex-direction:row;width:auto}.low .tb-b{width:62px}
 .shade{background:#1c2838b0;align-items:center}.sheet{width:100%;max-width:430px;margin:auto;display:grid;gap:14px}.sheet h2{margin:0;font:900 52px/.95 "Big Shoulders Stencil Display","Barlow Condensed",sans-serif;text-wrap:balance}.sheet p{margin:-6px 0 0;font-size:21px;font-weight:600}
 .low #setP .sheet{max-width:720px;grid-template-columns:1fr 1fr}.low #setP h2{grid-column:1/-1;font-size:40px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}#sizeP{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:8px;background:#1c2838}#sizeP button{min-height:50px;border-radius:5px;background:none;font-size:19px}#sizeP button[aria-pressed=true]{background:var(--gold);color:#2a1d08}
 #eS{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#eS div{padding:4px 0}#eS b{display:block;font:900 46px/1 "Big Shoulders Stencil Display","Barlow Condensed",sans-serif;color:var(--gold)}#eS span{font-size:18px}
@@ -55,9 +57,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <div id="top"><div id="hp"><div id="hpF"></div></div><div id="obj"><span id="oF"></span><span id="oG" hidden></span></div><button id="pz" aria-label="Pausa"><i></i></button></div>
 <div class="air"><div id="boss" hidden><span data-t="boss"></span><div><i id="bossF"></i></div></div></div>
 <div id="ban"><div id="bA"></div><div id="bB"></div></div><div id="toast" role="status"></div>
-<button id="wing" aria-label="Manobra"><svg class="r" viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="48"/><circle id="ring" cx="52" cy="52" r="48" pathLength="100"/></svg><span id="knob"></span></button>
+<button id="wing" aria-label="Manobra"><svg class="r" viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="48"/><circle id="ring" cx="52" cy="52" r="48" pathLength="100"/></svg><svg class="r" id="pull" viewBox="0 0 104 104"><path d="M96 45v14l6-7zM8 45v14l-6-7zM45 8h14l-7-6zM45 96h14l-7 6z"/></svg><span id="knob"></span><i id="timer"></i></button>
 <section class="pan" id="load"><h1>FLYZ</h1><p>Aquecendo as asas</p><div><i id="ldF"></i></div></section>
-<section class="pan" id="title" hidden><div id="bar"></div><div id="logo"><h1>FLYZ</h1><p data-t="tag"></p></div><div id="start"><div class="heroes"></div><button class="big go" id="wake" data-t="wake"></button><button class="big go" id="go" data-t="start" hidden></button><button class="big alt" id="mates" data-t="coop.friends" hidden></button><small class="dk-touch" data-t="how"></small><small class="dk-desk" data-t="how.desk"></small><small class="mvT"></small></div></section>
+<section class="pan" id="title" hidden><div id="bar"></div><div id="logo"><h1>FLYZ</h1><p data-t="tag"></p></div><div id="start"><div class="heroes"></div><button class="big go" id="wake" data-t="wake"></button><button class="big go" id="go" data-t="start" hidden></button><button class="big alt" id="mates" data-t="coop.friends" hidden></button><small class="dk-touch" data-t="how"></small><small class="dk-desk" data-t="how.desk"></small><small class="mvT"></small><small class="mvT" id="acesT"></small></div></section>
 <section class="pan shade" id="pause" hidden><div class="sheet"><h2 data-t="pause"></h2><button class="big go" id="res" data-t="resume"></button><div class="heroes"></div><div class="two"><button class="big alt" id="pSnd" data-t="sound"></button><button class="big alt" id="pSet" data-t="settings"></button></div><button class="big alt" id="fullP"></button><button class="big alt" id="home" data-t="home"></button></div></section>
 <section class="pan shade" id="setP" hidden><div class="sheet"><h2 data-t="settings"></h2><button class="big alt" id="inv"></button><button class="big alt" id="sideP"></button><button class="big alt" id="flo"></button><div id="sizeP" role="group"><button data-s="small"></button><button data-s="medium"></button><button data-s="large"></button></div><button class="big alt" id="full"></button><button class="big go close" data-t="close"></button></div></section>
 <section class="pan shade" id="sndP" hidden><div class="sheet"><h2 data-t="sound"></h2><div class="vol"><label for="musicR"><span data-t="music"></span> <span id="musicN"></span></label><button id="musicB"></button><input type="range" id="musicR" min="0" max="100" step="5"></div><div class="vol"><label for="sfxR"><span data-t="sfx"></span> <span id="sfxN"></span></label><button id="sfxB"></button><input type="range" id="sfxR" min="0" max="100" step="5"></div><button class="big go close" data-t="close"></button></div></section>
@@ -4471,14 +4473,16 @@ html.desk .dk-touch,html:not(.desk) .dk-desk{display:none!important}
 </script>
 <script>/* Numbers and texts */
 const N={
-  "player": {"speed": 42, "burst": 76, "yaw": 1.75, "pitch": 1.55, "hp": 100, "range": 120, "cone": 0.15, "rate": 10, "damage": 1, "bulletSpeed": 260, "healAfter": 3, "healPerSecond": 11},
-  "wing": {"tap": 0.18, "rollTime": 0.6, "rollCost": 0.28, "rollPush": 30, "burstPerSecond": 0.34, "backPerSecond": 0.22},
+  "player": {"speed": 42, "burst": 76, "yaw": 1.75, "pitch": 1.55, "hp": 100, "range": 120, "cone": 0.15, "rate": 10, "damage": 1, "bulletSpeed": 260, "healAfter": 3, "healPerSecond": 1},
+  "wing": {"tap": 0.18, "rollTime": 0.6, "rollCost": 0.28, "burstPerSecond": 0.34, "backPerSecond": 0.22},
   "heroes": {
-    "mosquito": {"move": "harass", "speed": 1, "size": 1.15, "time": 4, "find": 190, "keep": 26, "turn": 3.6, "slide": 24},
-    "house": {"move": "roll", "speed": 1, "size": 1.05},
+    "mosquito": {"move": "harass", "speed": 1, "size": 1.15, "time": 4, "find": 190, "keep": 26, "turn": 3.6, "slide": 24, "cool": 8},
+    "house": {"move": "roll", "speed": 1, "size": 1.05, "push": 58},
     "bottle": {"move": "drop", "speed": 0.8, "size": 1.25, "hover": true, "time": 0.4, "fall": 95, "cool": 5},
     "drain": {"move": "hide", "speed": 1, "size": 1.05, "time": 4, "cool": 12}
   },
+  "aces": {"pull": 26, "window": 0.3, "wobble": 0.9, "up": {"name": "immelmann", "time": 1.45}, "down": {"name": "splits", "time": 1.45}, "left": {"name": "jturn", "time": 1.35}, "right": {"name": "cobra", "time": 1.3}},
+  "cake": {"count": 9, "heal": 35, "reach": 8, "back": 18, "show": 0.75},
   "fly": {"speed": 34, "turn": 1.35, "hp": 9, "damage": 2.2, "range": 85, "spread": 0.034, "burst": 5, "rest": [1.5, 2.8], "onPlayer": 2},
   "ally": {"count": 4, "speed": 37, "turn": 1.5, "hp": 28, "damage": 0.45, "spread": 0.05},
   "ants": {"hp": 14, "range": 165, "every": [2.6, 4.4], "gap": 0.8, "warn": 1.0, "radius": 9, "damage": 12},
@@ -4493,7 +4497,9 @@ const TEXTS={
     "wake": "Toque para acordar o esquadrão", "start": "Decolar", "tag": "Guerra aérea no quintal",
     "how": "O joystick pilota e a arma dispara sozinha. No outro joystick, segure para acelerar e toque para:", "how.desk": "Voe com o mouse ou com WASD, e a arma dispara sozinha. Segure Espaço ou o botão do mouse para acelerar, e toque para:",
     "hero.mosquito": "Mosquito", "hero.house": "Doméstica", "hero.bottle": "Varejeira", "hero.drain": "De ralo", "hero.pick": "Escolha sua mosca",
-    "move.mosquito": "Azucrinar: gruda no inimigo voador mais próximo por alguns segundos. O joystick ajusta a rota.", "move.house": "Giro: as balas não acertam durante o giro.", "move.bottle": "Queda brusca: despenca de repente. Ela para no ar quando você solta o joystick.", "move.drain": "Despercebida: fica invisível por alguns segundos.",
+    "move.mosquito": "Azucrinar: persegue o inimigo voador mais próximo.", "move.house": "Giro: desvia para o lado, e as balas não acertam.", "move.bottle": "Queda brusca: despenca de repente. Ela fica parada no ar e só avança acelerando.", "move.drain": "Despercebida: fica invisível por alguns segundos.",
+    "aces": "Acelerando, puxe para um lado e solte quando ficar verde: ↑ Immelmann, ↓ Split S, ← Curva J, → Cobra.", "ace.now": "Solte!", "ace.miss": "Quase!", "ace.immelmann": "Immelmann!", "ace.splits": "Split S!", "ace.jturn": "Curva J!", "ace.cobra": "Cobra!",
+    "cake.eat": "Que delícia de bolo! +#", "cake.full": "De barriga cheia",
     "noPrey": "Ninguém por perto para azucrinar",
     "loading": "Aquecendo as asas",
     "pause": "Pausa", "resume": "Voltar ao voo", "again": "Tentar de novo", "home": "Voltar ao início", "close": "Pronto",
@@ -4514,7 +4520,9 @@ const TEXTS={
     "wake": "Tap to wake the squadron", "start": "Take off", "tag": "Air war in the backyard",
     "how": "The joystick flies and your gun fires by itself. On the other joystick, hold to speed up and tap for:", "how.desk": "Fly with the mouse or with WASD, and your gun fires by itself. Hold Space or the mouse button to speed up, and tap for:",
     "hero.mosquito": "Mosquito", "hero.house": "House fly", "hero.bottle": "Bottle fly", "hero.drain": "Drain fly", "hero.pick": "Pick your fly",
-    "move.mosquito": "Harass: sticks to the closest flying enemy for a few seconds. The joystick adjusts your route.", "move.house": "Barrel roll: bullets miss you while you roll.", "move.bottle": "Big Drop: suddenly plummets. It stops in midair when you let go of the joystick.", "move.drain": "Unnoticed: invisible for a few seconds.",
+    "move.mosquito": "Harass: chases the closest flying enemy.", "move.house": "Barrel roll: swerves aside, and bullets miss.", "move.bottle": "Big Drop: suddenly plummets. It stands still in midair and only the speed boost moves it.", "move.drain": "Unnoticed: invisible for a few seconds.",
+    "aces": "While speeding, pull to one side and let go when it turns green: ↑ Immelmann, ↓ Split S, ← J-turn, → Cobra.", "ace.now": "Let go!", "ace.miss": "Almost!", "ace.immelmann": "Immelmann!", "ace.splits": "Split S!", "ace.jturn": "J-turn!", "ace.cobra": "Cobra!",
+    "cake.eat": "Delicious cake! +#", "cake.full": "Belly full",
     "noPrey": "Nobody around to harass",
     "loading": "Warming up the wings",
     "pause": "Paused", "resume": "Back to the fight", "again": "Try again", "home": "Back to the start", "close": "Done",
@@ -4660,6 +4668,11 @@ function beetleShape(){const sh='#43296b',sh2='#7a48ad',dk='#241739',P=[];P.push
     P.push([rod(.14,.14,2.4,6),'#5b6168',put(0,(z<0?3.1:2.4)+1.35,z-(z<0?1.9:-1.9),Math.PI/2,0,0)])}
   return join(P)}
 function dungShape(){return join([[ball(1),'#6b4524',put()],[ball(0),'#7f5630',put(.35,.4,.3,0,0,0,.66)],[ball(0),'#54351a',put(-.4,-.2,.35,1,0,0,.62)],[L('#c9a64c',[.2,.6,.3],[.6,1.15,.5],.05,.05)[0],'#c9a64c',L('#c9a64c',[.2,.6,.3],[.6,1.15,.5],.05,.05)[2]]])}
+/* what the heroes see where you see poop: a frosted cake with sprinkles and a cherry. A quick stand-in */
+function cakeShape(){const P=[[rod(1.5,1.35,.22,14),'#fffaf0',put(0,-.95,0)],[rod(1.12,1.18,.62,12),'#ffd08a',put(0,-.52,0)]];
+  [[1.02,-.12,.4,'#ff7fb8'],[.74,.38,.36,'#ff9ccb'],[.46,.82,.3,'#ff7fb8']].forEach(([r,y,w,c])=>P.push([new THREE.TorusGeometry(r*.62,w,6,12),c,put(0,y,0,Math.PI/2,0,0)],[ball(1),c,put(0,y,0,0,0,0,r*.62,w*.9,r*.62)]));
+  P.push([spike(.26,.5,7),'#ff9ccb',put(.05,1.22,0,0,0,-.35)],[ball(1),'#e2203c',put(.12,1.58,0,0,0,0,.24)]);for(let i=0;i<16;i++){const a=i*2.399,l=i%3,r=[.98,.76,.5][l];P.push([box(.09,.26,.09),['#5fe0cf','#ffe14d','#fffaf0'][i%3],put(Math.cos(a)*r,[.02,.5,.92][l],Math.sin(a)*r,a,i,a*2)])}
+  return join(P)}
 /* the gun: a nest of twigs, an ant in a helmet and, on its own mesh so it can aim, a long twin barrel */
 function antGunShape(){const r='#a8432a',d='#5d2114',P=[[rod(3.9,3.4,1,10),'#a58a5c',put(0,.4,0)],[rod(1.7,2.4,2,8),'#4f5a63',put(0,1.8,0)],[rod(1,1,1.6,8),'#6d7a84',put(0,3.2,0)]];
   for(let i=0;i<10;i++){const a=i*.6283+.3;P.push(L(i%2?'#8a5a2b':'#b98848',[Math.cos(a)*3.7,.2,Math.sin(a)*3.7],[Math.cos(a+.25)*4.3,2.5+(i%3)*.5,Math.sin(a+.25)*4.3],.34,.26))}
@@ -4765,6 +4778,9 @@ const sfx={
   drop(){Juice.play('whoosh',{v:.36,rate:.8});Juice.tone({f:620,to:90,d:.4,v:.13,w:'triangle'});Juice.buzz([30])},
   hide(){Juice.noise({f:2600,to:300,q:1.4,d:.5,v:.14,a:.03});Juice.tone({f:520,to:260,d:.45,v:.07,w:'sine'});Juice.buzz([10,30,10])},show(){Juice.noise({f:300,to:2400,q:1.4,d:.35,v:.11,a:.08})},
   harass(){for(let i=0;i<3;i++)Juice.tone({f:760+i*120,to:900+i*120,d:.09,v:.08,w:'sawtooth',cut:2600,at:i*.08});Juice.buzz([12,20,12])},
+  ace(){Juice.play('whoosh',{v:.34,rate:1.05});Juice.noise({f:400,to:2800,q:1,d:.7,v:.16,a:.2});Juice.buzz([14])},open(){Juice.tone({f:990,d:.1,v:.12,w:'square',cut:3200});Juice.buzz([22])},
+  clean(){[74,78,81,86].forEach((m,i)=>Juice.tone({f:Juice.hz(m),d:.2,v:.12,w:'triangle',at:i*.06}));Juice.buzz([20,30,50])},
+  eat(){Juice.play('slime',{v:.5,rate:1.7});for(let i=0;i<3;i++)Juice.noise({f:1500-i*250,to:500,q:1.5,d:.07,v:.3,at:i*.11});[72,76,79,84].forEach((m,i)=>Juice.tone({f:Juice.hz(m),d:.24,v:.13,w:'triangle',at:.1+i*.08}));Juice.buzz([20,40,20,40,40])},
   burst(){Juice.noise({f:300,to:2600,q:.8,d:.5,v:.22,a:.12});Juice.tone({f:120,to:330,d:.4,v:.09,w:'sawtooth',cut:1200,a:.05});Juice.buzz([12])},
   empty(){Juice.tone({f:170,to:120,d:.1,v:.1,w:'square',cut:700})},ready(){Juice.tone({f:660,d:.08,v:.05,w:'triangle'});Juice.tone({f:990,d:.12,v:.05,w:'triangle',at:.06})},
   flak(at){const h=heard(at,40);Juice.play('flak',{v:.5*h.v,rate:.9,pan:h.pan,cut:h.cut});Juice.tone({f:110,to:38,d:.25,v:.26*h.v})},antGun(at){const h=heard(at,60);Juice.play('flak',{v:.32*h.v,rate:1.5,pan:h.pan,cut:h.cut});Juice.tone({f:210,to:55,d:.2,v:.3*h.v})},
@@ -4782,13 +4798,13 @@ const sfx={
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rand=(a,b)=>a+Math.random()*(b-a),ease=(k,dt)=>1-Math.exp(-k*dt);
 const F=q=>V(0,0,-1).applyQuaternion(q),U=q=>V(0,1,0).applyQuaternion(q),RT=q=>V(1,0,0).applyQuaternion(q);
 const G={mode:'title',time:0,wave:0,kills:0,row:0,rowT:0,shots:0,hits:0,foes:[],allies:[],mates:[],guns:[],bombs:[],flak:[],falling:[],seeds:[],beetle:null,left:0,toCome:0,rest:0,shake:0,slow:0,wait:0,warnT:0,clock:0};
-const P={pid:0,pos:V(0,60,150),q:new THREE.Quaternion(),vel:V(),hp:N.player.hp,speed:N.player.speed,energy:1,roll:0,rollDir:1,burst:false,fire:0,safe:0,bank:0,lift:0,target:null,still:0,down:0,tired:false,hero:'mosquito',cool:0,drop:0,hide:0,harass:0,prey:null,sink:0};
+const P={pid:0,pos:V(0,60,150),q:new THREE.Quaternion(),vel:V(),hp:N.player.hp,speed:N.player.speed,energy:1,roll:0,rollDir:1,burst:false,fire:0,safe:0,bank:0,lift:0,target:null,still:0,down:0,tired:false,hero:'mosquito',cool:0,drop:0,hide:0,harass:0,prey:null,sink:0,side:0,ace:null,wobble:0,look:null};
 const HEROES=Object.keys(N.heroes),mine=()=>N.heroes[P.hero];
 const shapes={hero:{mosquito:[mosquitoShape(true),wingShape(2.7,1.05,.35,[.22,.42,-.35])],
   house:[heroFlyShape({wide:1,body:'#6f7682',tail:'#8d8a86',dark:'#2b2d35',eye:'#a8432a',cap:'#7a4526',stripes:true}),wingShape(2.6,1.3,.5,[.3,.55,0])],
   bottle:[heroFlyShape({wide:1.22,body:'#17a35c',tail:'#35c97a',dark:'#0d4a34',eye:'#8c2f22',cap:'#5b3a24'}),wingShape(2.8,1.6,.5,[.4,.65,0])],
   drain:[heroFlyShape({wide:.86,body:'#8f7f74',tail:'#a99a8b',dark:'#4a3f40',eye:'#2a2430',cap:'#4d5f7a',fuzz:'#cbbfae'}),wingShape(2.4,2.3,.75,[.25,.5,.1],[.4,.1],'#d8c9b4')]},
-  ace:mosquitoShape(true),ally:mosquitoShape(false),fly:flyShape(),mWing:wingShape(2.7,1.05,.35,[.22,.42,-.35]),fWing:wingShape(2.5,1.5,.6,[.35,.6,0]),beetle:beetleShape(),bWing:wingShape(11,5.2,.35,[1.8,2.4,.6],[.5,.2,-.1]),dung:dungShape(),antGun:antGunShape(),barrel:barrelShape(),seed:seedShape()};
+  ace:mosquitoShape(true),ally:mosquitoShape(false),fly:flyShape(),mWing:wingShape(2.7,1.05,.35,[.22,.42,-.35]),fWing:wingShape(2.5,1.5,.6,[.35,.6,0]),beetle:beetleShape(),bWing:wingShape(11,5.2,.35,[1.8,2.4,.6],[.5,.2,-.1]),dung:dungShape(),cake:cakeShape(),antGun:antGunShape(),barrel:barrelShape(),seed:seedShape()};
 const wingMat=new THREE.MeshBasicMaterial({color:'#fffaf0',transparent:true,opacity:.3,side:THREE.DoubleSide,depthWrite:false});
 const ghost=new THREE.MeshLambertMaterial({vertexColors:true,transparent:true,opacity:.26,depthWrite:false});
 /* puts a hero's body on a bug, and makes it see-through while it goes unnoticed */
@@ -4908,7 +4924,7 @@ function bomber(dt){const B=G.beetle;if(!B)return;const n=N.beetle;
 function bombs(dt){for(let i=G.bombs.length-1;i>=0;i--){const b=G.bombs[i];b.t+=dt;b.v.y-=30*dt;b.o.position.addScaledVector(b.v,dt);b.o.rotation.x+=dt*4;fillUp(b.w,b.t/b.T);if(b.t>=b.T){scene.remove(b.o,b.w);G.bombs.splice(i,1);sfx.boom(b.at,.75);Juice.play('slime',{v:.5*heard(b.at,60).v,rate:.6});puffs.blast(b.at,34,36,2.7,1.3,['#6b4524','#7f5630','#54351a','#7f9a3a'],34);const d=P.pos.distanceTo(b.at);if(d<N.beetle.bombRadius)hurtMe(N.beetle.bombDamage,{at:b.at});G.shake=Math.max(G.shake,clamp(.8-d*.008,0,.7))}}}
 
 /* waves */
-function clearAll(){for(const L of[G.foes,G.allies,G.falling])for(const a of L)scene.remove(a.o);for(const g of G.guns)scene.remove(g.o);for(const b of G.bombs)scene.remove(b.o,b.w);for(const f of G.flak)scene.remove(f.o,f.ball);for(const s of G.seeds)scene.remove(s.o);if(G.beetle)scene.remove(G.beetle.o);Object.assign(G,{foes:[],allies:[],guns:[],bombs:[],flak:[],falling:[],seeds:[],beetle:null});for(const b of bullets.L)b.life=0}
+function clearAll(){for(const L of[G.foes,G.allies,G.falling])for(const a of L)scene.remove(a.o);for(const g of G.guns)scene.remove(g.o);for(const b of G.bombs)scene.remove(b.o,b.w);for(const f of G.flak)scene.remove(f.o,f.ball);for(const s of G.seeds)scene.remove(s.o);for(const c of G.cakes||[])scene.remove(c.o);if(G.beetle)scene.remove(G.beetle.o);Object.assign(G,{cakes:[],foes:[],allies:[],guns:[],bombs:[],flak:[],falling:[],seeds:[],beetle:null});for(const b of bullets.L)b.life=0}
 function squad(){while(G.allies.length+G.mates.length<N.ally.count){const i=G.allies.length+G.mates.length,p=V((i%2?1:-1)*(9+i*4),2+i,12+i*4).applyQuaternion(P.q).add(P.pos);p.y=Math.max(p.y,20);G.allies.push(pilot(0,p,F(P.q)))}}
 function spawnFly(){const a=rand(0,6.3),p=V(Math.cos(a)*rand(130,190),rand(45,100),Math.sin(a)*rand(130,190));const ahead=V().copy(F(P.q)).multiplyScalar(150).add(P.pos).multiplyScalar(.6);if(Math.random()<.65)p.lerp(ahead,.45);if(p.distanceTo(P.pos)<75)p.sub(P.pos).setLength(95).add(P.pos);p.y=clamp(p.y,40,120);p.x=clamp(p.x,-R+30,R-30);p.z=clamp(p.z,-R+30,R-30);G.foes.push(pilot(1,p,V().subVectors(P.pos,p)))}
 /* more people, more flies */
@@ -4920,13 +4936,20 @@ function waves(dt){const w=N.waves[G.wave];if(coop()&&!humans().length){say('los
   if(w.beetle&&!G.beetle&&G.left>0){G.left=0;G.toCome=0;for(const f of[...G.foes]){f.mode='break';f.t=99;f.flee.set(f.pos.x,60,f.pos.z).normalize()}} // the bomber is down: the rest run away
   if(G.left<=0){G.rest=w.beetle?4.5:4;if(!w.beetle){clear();say('clear')}}}
 const clear=()=>{UI.banner('clear','')},won=()=>{G.mode='won';UI.end(true)},lost=()=>{G.mode='down';G.over=true;P.down=99;UI.end(false)};
-function begin(wave=0){clearAll();P.pos.set(P.pid*14,62,190+P.pid*4);P.q.identity();P.hp=N.player.hp;P.energy=1;calm();P.burst=false;P.speed=N.player.speed;P.down=0;P.safe=9;P.vel.set(0,0,-42);P.tired=false;camQ.copy(P.q);if(!wave)Object.assign(G,{time:0,kills:0,shots:0,hits:0});G.row=0;G.over=false;G.mode='play';me.visible=true;makeGuns();say('begin',wave);if(guest())G.wave=wave;else startWave(wave)}
+function begin(wave=0){clearAll();P.pos.set(P.pid*14,62,190+P.pid*4);P.q.identity();P.hp=N.player.hp;P.energy=1;calm();P.burst=false;P.speed=N.player.speed;P.down=0;P.safe=9;P.vel.set(0,0,-42);P.tired=false;camQ.copy(P.q);if(!wave)Object.assign(G,{time:0,kills:0,shots:0,hits:0});G.row=0;G.over=false;G.mode='play';me.visible=true;makeGuns();makeCakes();say('begin',wave);if(guest())G.wave=wave;else startWave(wave)}
 /* together, whoever goes down comes back after a few seconds beside somebody still flying */
 function comeBack(){const m=G.mates.find(m=>m.hp>0);if(m){P.pos.copy(V(0,6,16).applyQuaternion(m.q).add(m.pos));P.q.copy(m.q)}else{P.pos.set(0,62,190);P.q.identity()}outOf(P.pos,3);P.vel.copy(F(P.q)).multiplyScalar(N.player.speed);P.speed=N.player.speed;P.hp=N.player.hp;P.energy=1;P.safe=0;calm();me.body.rotation.set(0,0,0);camQ.copy(P.q);G.mode='play'}
 
+/* cake: what everybody else calls poop. Fly into one to eat it. Each phone has its own for now */
+const CAKES=[[0,95],[-95,40],[88,-22],[-30,-110],[150,20],[-120,205],[30,-205],[225,60],[60,215]].slice(0,N.cake.count);
+function makeCakes(){G.cakes=CAKES.map(([x,z],i)=>{const o=new THREE.Mesh(shapes.cake,sweet),y=ground(x,z)+29+(i%3)*7;o.position.set(x,y,z);scene.add(o);return{o,pos:V(x,y,z),gone:0,s:1,ph:i*1.7}})}
+const sweet=new THREE.MeshLambertMaterial({vertexColors:true,emissive:'#5a2038',emissiveIntensity:.5});let fullT=0;
+function cakes(dt){fullT-=dt;for(const c of G.cakes){if(c.gone>0){c.gone-=dt;c.o.visible=false;c.s=0;continue}c.o.visible=true;c.s+=(1-c.s)*ease(6,dt);c.o.position.y=c.pos.y+Math.sin(G.clock*2+c.ph)*.8;c.o.rotation.y=G.clock*.9+c.ph;c.o.scale.setScalar(3.5*c.s);
+    if(G.mode!='play'||c.pos.distanceTo(P.pos)>N.cake.reach)continue;if(P.hp>=N.player.hp-.5){if(fullT<=0){fullT=4;UI.toast('cake.full')}continue}
+    const was=P.hp;P.hp=Math.min(N.player.hp,P.hp+N.cake.heal);c.gone=N.cake.back;sfx.eat();UI.eat(Math.round(P.hp-was));puffs.blast(V(0,0,-7).applyQuaternion(P.q).add(P.pos),28,13,.42,.9,['#ff7fb8','#ff9ccb','#5fe0cf','#ffe14d','#fffaf0'],12,.2)}}
 /* you */
 const me=bug(shapes.ace,shapes.mWing);scene.add(me);
-function calm(){P.roll=P.drop=P.hide=P.harass=P.cool=0;P.prey=null}
+function calm(){P.roll=P.drop=P.hide=P.harass=P.cool=P.wobble=0;P.prey=P.ace=P.look=null}
 function choose_(h){P.hero=N.heroes[h]?h:HEROES[0];calm();wear(me,P.hero)}
 const SCARVES=['#d9301c','#ffd23c','#3fb8ff','#ffffff'];   // one colour per player
 function makeScarf(o,color){const n=9,g=new THREE.BufferGeometry(),p=new Float32Array(n*2*3),ix=[];for(let i=0;i<n-1;i++)ix.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2);g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setIndex(ix);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide}));m.frustumCulled=false;o.body.add(m);
@@ -4934,16 +4957,31 @@ function makeScarf(o,color){const n=9,g=new THREE.BufferGeometry(),p=new Float32
 const scarf=makeScarf(me,SCARVES[0]);
 const shade=new THREE.Mesh(new THREE.CircleGeometry(2.6,14).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#1f2a12',transparent:true,opacity:.34,depthWrite:false}));scene.add(shade);
 const input={x:0,y:0,hold:false};const TQ=new THREE.Quaternion(),turnBy=(ax,a)=>P.q.premultiply(TQ.setFromAxisAngle(ax,a));
-/* the maneuver joystick: a tap is the hero's signature move. Two of them wait for a cooldown; the other two spend wing energy, as the roll always did */
-const busy=()=>P.roll>0||P.drop>0||P.hide>0||P.harass>0,canMove=()=>mine().cool?P.cool<=0:P.energy>=N.wing.rollCost;
+/* the maneuver joystick: a tap is the hero's signature move. Three of them wait for a cooldown; the roll spends wing energy */
+const busy=()=>P.roll>0||P.drop>0||P.hide>0||P.harass>0||!!P.ace||P.wobble>0,canMove=()=>mine().cool?P.cool<=0:P.energy>=N.wing.rollCost;
 const MOVES={
   roll(){P.energy-=N.wing.rollCost;P.roll=N.wing.rollTime;P.rollDir=Math.abs(input.x)>.15?Math.sign(input.x):(P.rollDir*-1);sfx.roll()},
   drop(h){P.drop=h.time;P.cool=h.cool;sfx.drop();puffs.blast(P.pos,7,8,.7,.4,['#fff4e2'],-2)},
   hide(h){P.hide=h.time;P.cool=h.time+h.cool;sfx.hide();puffs.blast(P.pos,16,9,1.1,.7,['#d8c9b4','#fff4e2'],0,.9)},
-  harass(h){let prey=null,bd=h.find;for(const e of[...G.foes,...(G.beetle&&G.beetle.dying==null?[G.beetle]:[])]){const d=e.pos.distanceTo(P.pos);if(d<bd){bd=d;prey=e}}if(!prey){UI.toast('noPrey');return no()}P.energy-=N.wing.rollCost;P.prey=prey;P.harass=h.time;sfx.harass()}};
+  harass(h){let prey=null,bd=h.find;for(const e of[...G.foes,...(G.beetle&&G.beetle.dying==null?[G.beetle]:[])]){const d=e.pos.distanceTo(P.pos);if(d<bd){bd=d;prey=e}}if(!prey){UI.toast('noPrey');return no()}P.cool=h.time+h.cool;P.prey=prey;P.harass=h.time;sfx.harass()}};
 const no=()=>{sfx.empty();UI.nope()};
 function move(){if(G.mode!='play'||busy())return;if(!canMove())return no();const h=mine();MOVES[h.move](h)}
-function flyMe(dt){const n=N.player,h=mine(),curve=v=>Math.sign(v)*Math.abs(v)**1.35;let sx=curve(input.x),sy=curve(input.y);
+/* ace maneuvers: while speeding, pull the maneuver joystick to one side. The figure always turns the bug, but it only comes out clean and fast if you let go in the last moment; otherwise it wobbles, slow and exposed */
+const smooth=k=>{k=clamp(k,0,1);return k*k*(3-2*k)},AX=V(1,0,0),AZ=V(0,0,1),spinQ=(ax,a)=>new THREE.Quaternion().setFromAxisAngle(ax,a);
+function ace(dir){if(G.mode!='play'||busy()||!P.burst)return false;const f=F(P.q),u=U(P.q),flat=(Math.abs(f.y)>.9?u.multiplyScalar(-Math.sign(f.y)):f).setY(0).normalize(),A=N.aces[dir],v=N.player.burst*mine().speed;
+  P.ace={dir,name:A.name,t:0,T:A.time,from:P.q.clone(),q:spinQ(Y,Math.atan2(-flat.x,-flat.z)),v,clean:null};
+  if(dir=='down'){const room=P.pos.y-ground(P.pos.x,P.pos.z)-5;P.ace.v=clamp(room*Math.PI/(2*A.time*.68),12,v)}   // too low for the whole loop: a tighter, slower one
+  sfx.ace();return true}
+const inWindow=()=>P.ace&&P.ace.t>=P.ace.T*(1-N.aces.window);
+function letGo(){const a=P.ace;if(!a||a.clean!=null)return;a.clean=inWindow();if(a.clean){UI.ace(a.name);sfx.clean()}else no()}
+function flyAce(dt){const a=P.ace;a.t+=dt;const k=clamp(a.t/a.T,0,1),bell=Math.sin(k*Math.PI);let R=new THREE.Quaternion(),path=null,view=null,v=a.v;
+  if(a.dir=='up')R=spinQ(AX,Math.PI*smooth(k/.7)).multiply(spinQ(AZ,Math.PI*smooth((k-.66)/.34)));                      // Immelmann: half a loop up, then roll upright
+  if(a.dir=='down')R=spinQ(AZ,Math.PI*smooth(k/.32)).multiply(spinQ(AX,Math.PI*smooth((k-.3)/.7)));                      // Split S: roll over, then half a loop down
+  if(a.dir=='left'){const y=spinQ(Y,Math.PI*smooth(k));view=a.q.clone().multiply(y);path=F(view);R=y.multiply(spinQ(AX,bell*.95)).multiply(spinQ(AZ,bell*.5));v*=1-.78*bell}   // J-turn: nose up, almost stopped, swing round
+  if(a.dir=='right'){const up=smooth(k/.32)*(1-smooth((k-.6)/.4));view=a.q;path=F(a.q);R=spinQ(AX,up*1.95);v*=1-.9*smooth(k/.4)*(1-smooth((k-.7)/.3))}                          // Cobra: rear up and brake, so whoever is behind flies past
+  P.q.copy(a.q).multiply(R);const s=smooth(a.t/.22);if(s<1)P.q.copy(a.from.clone().slerp(P.q,s));P.look=view?a.from.clone().slerp(view,s):null;P.speed=v;P.vel.copy(path||F(P.q)).multiplyScalar(v);P.still=0;
+  if(k>=1){P.ace=P.look=null;if(a.clean)P.speed=a.v;else{P.wobble=N.aces.wobble;P.speed=8;UI.toast('ace.miss')}}}
+function flyMe(dt){const n=N.player,h=mine(),curve=v=>Math.sign(v)*Math.abs(v)**1.35;let sx=curve(input.x),sy=curve(input.y);if(P.wobble>0)P.wobble-=dt;if(P.ace||P.wobble>0)sx=sy=0;
   // the fence and the ceiling turn you back
   const f=F(P.q),e=R-14,lim=Math.max(Math.abs(P.pos.x),Math.abs(P.pos.z));if(lim>e){const home=V(-P.pos.x,0,-P.pos.z).normalize(),side=f.x*home.z-f.z*home.x,out=f.dot(home)<.35;if(out){sx=side>0?1.5:-1.5;UI.toast('back')}if(lim>R+20){P.pos.x=clamp(P.pos.x,-R-20,R+20);P.pos.z=clamp(P.pos.z,-R-20,R+20)}}
   if(P.pos.y>150&&f.y>0)sy=-1;
@@ -4956,16 +4994,16 @@ function flyMe(dt){const n=N.player,h=mine(),curve=v=>Math.sign(v)*Math.abs(v)**
   r=RT(P.q);u=U(P.q);const ff=F(P.q),lean=Math.atan2(r.y,u.y);turnBy(ff,lean*ease(2.6*(1-.88*Math.abs(sy))*(1-ff.y*ff.y),dt));
   if(Math.hypot(input.x,input.y)<.08)P.still+=dt;else P.still=0;if(P.still>.3&&!prey&&U(P.q).y>.2)turnBy(RT(P.q),-Math.asin(clamp(F(P.q).y,-1,1))*ease(1.1,dt));P.q.normalize();
   // wing button
-  const W=N.wing;P.burst=input.hold&&P.energy>.02&&!(P.tired);if(P.burst){P.energy-=W.burstPerSecond*dt;P.rest=.45;if(P.energy<=.02){P.tired=true;sfx.empty()}}else{P.rest=(P.rest||0)-dt;if(P.rest<=0){const was=P.energy;P.energy=Math.min(1,P.energy+W.backPerSecond*dt);if(!h.cool&&was<W.rollCost&&P.energy>=W.rollCost){UI.pop();sfx.ready()}}if(!input.hold)P.tired=false}
-  if(P.burst&&!P.was)sfx.burst();P.was=P.burst;const fw=F(P.q);// the green bottle fly is a helicopter: it goes as fast as you push, and stops in the air when you let go
-  const go=h.hover?Math.min(1,Math.hypot(input.x,input.y)*1.15):1,cruise=prey?clamp(prey.vel.length()+(away-h.keep)*1.3,14,n.burst):n.speed*h.speed*go;
-  P.speed+=((P.burst?n.burst*h.speed:cruise)-fw.y*9*(P.burst?1:go)-P.speed)*ease(P.burst?5:h.hover?3.2:2.4,dt);P.vel.copy(fw).multiplyScalar(P.speed);
+  const W=N.wing;P.burst=input.hold&&P.energy>.02&&!(P.tired)&&!(P.wobble>0);if(P.burst){P.energy-=W.burstPerSecond*dt;P.rest=.45;if(P.energy<=.02){P.tired=true;sfx.empty()}}else{P.rest=(P.rest||0)-dt;if(P.rest<=0){const was=P.energy;P.energy=Math.min(1,P.energy+W.backPerSecond*dt);if(!h.cool&&was<W.rollCost&&P.energy>=W.rollCost){UI.pop();sfx.ready()}}if(!input.hold)P.tired=false}
+  if(P.burst&&!P.was)sfx.burst();P.was=P.burst;const fw=F(P.q);// the green bottle fly is a helicopter: it stands perfectly still in the air, turns on the spot, and only the speed boost takes it forward
+  const go=h.hover?0:1,cruise=prey?clamp(prey.vel.length()+(away-h.keep)*1.3,14,n.burst):n.speed*h.speed*go;
+  P.speed+=((P.burst?n.burst*h.speed:P.wobble>0?8*go:cruise)-fw.y*9*(P.burst?1:go)-P.speed)*ease(P.burst?5:h.hover?3.2:2.4,dt);if(h.hover&&!P.burst&&Math.abs(P.speed)<.4)P.speed=0;P.vel.copy(fw).multiplyScalar(P.speed);if(P.ace)flyAce(dt);
   if(prey)P.vel.addScaledVector(RT(P.q),slideX*h.slide).addScaledVector(U(P.q),slideY*h.slide);
   if(P.drop>0){const k=P.drop/h.time,v=h.fall*Math.min(1,k/.35);P.drop-=dt;P.vel.y-=v;P.sink=Math.min(3.4,P.sink+v*dt*.4)}
   if(P.hide>0&&(P.hide-=dt)<=0)sfx.show();if(P.cool>0&&(P.cool-=dt)<=0){P.cool=0;UI.pop();sfx.ready()}
-  let spin=0;if(P.roll>0){P.roll-=dt;const k=1-Math.max(0,P.roll)/W.rollTime;spin=-P.rollDir*Math.PI*2*(k*k*(3-2*k));P.vel.addScaledVector(RT(camQ),P.rollDir*W.rollPush*Math.sin(k*Math.PI))}
+  let spin=0;if(P.roll>0){P.roll-=dt;const k=1-Math.max(0,P.roll)/W.rollTime;spin=-P.rollDir*Math.PI*2*(k*k*(3-2*k));const v=P.rollDir*h.push*Math.sin(k*Math.PI);P.vel.addScaledVector(RT(camQ),v);P.side=clamp(P.side+v*dt*.16,-1.9,1.9)}
   P.pos.addScaledVector(P.vel,dt);if(outOf(P.pos,1.6)){const g=F(P.q);if(P.pos.y-ground(P.pos.x,P.pos.z)<3&&g.y<.12)turnBy(RT(P.q),dt*2.6);else if(g.y<.6)turnBy(Y,(input.x>0?-1:1)*dt*1.6);G.shake=Math.max(G.shake,.16);if(Math.random()<.4)puffs.one(P.pos,V(rand(-6,6),6,rand(-6,6)),.7,.4,'#a5b86a',12)}
-  P.bank+=(-(sx+slideX*.8)*.95-P.bank)*ease(7,dt);P.lift+=(sy*.24-P.lift)*ease(7,dt);me.position.copy(P.pos);me.quaternion.copy(P.q);me.body.rotation.set(P.lift,-sx*.12,P.bank+spin);
+  P.bank+=(-(sx+slideX*.8)*.95-P.bank)*ease(7,dt);P.lift+=(sy*.24-P.lift)*ease(7,dt);me.position.copy(P.pos);me.quaternion.copy(P.q);me.body.rotation.set(P.lift,-sx*.12,P.bank+spin+(P.wobble>0?Math.sin(P.wobble*26)*.7*P.wobble:0));
   if(P.burst&&Math.random()<.7)puffs.one(V(rand(-1.4,1.4),rand(-.3,.6),2.6).applyQuaternion(P.q).add(P.pos),P.vel.clone().multiplyScalar(.3),.28,.4,'#fff4e2');
   P.safe+=dt;if(P.safe>n.healAfter)P.hp=Math.min(n.hp,P.hp+n.healPerSecond*dt);
   // the gun: fires by itself at anything you point at, up to its range
@@ -4976,7 +5014,7 @@ function flyMe(dt){const n=N.player,h=mine(),curve=v=>Math.sign(v)*Math.abs(v)**
 
 /* camera: behind and slightly above. It follows a little late, so the crosshair drifts while you turn */
 const camQ=new THREE.Quaternion(),camP=V();let fov=64,camBack=9.4;
-function camera(dt){const portrait=cam.aspect<1,base=portrait?80:62;fov+=((P.burst?base+13:base)-fov)*ease(4,dt);cam.fov=fov;cam.updateProjectionMatrix();camQ.slerp(P.q,ease(P.harass>0?9:5.2,dt));camBack+=((P.burst?11.6:9.6)-camBack)*ease(3.5,dt);const up=U(camQ),b=F(camQ);camP.copy(P.pos).addScaledVector(b,-camBack).addScaledVector(up,3.1);P.sink*=1-ease(4.5,dt);camP.y+=P.sink;camP.y=Math.max(camP.y,ground(camP.x,camP.z)+1.6);cam.position.copy(camP);cam.quaternion.copy(camQ);cam.rotateX(-.035);
+function camera(dt){const portrait=cam.aspect<1,base=portrait?80:62;fov+=((P.burst?base+13:base)-fov)*ease(4,dt);cam.fov=fov;cam.updateProjectionMatrix();camQ.slerp(P.look||P.q,ease(P.harass>0||P.ace?9:5.2,dt));camBack+=((P.burst?11.6:9.6)-camBack)*ease(3.5,dt);const up=U(camQ),b=F(camQ);camP.copy(P.pos).addScaledVector(b,-camBack).addScaledVector(up,3.1);P.sink*=1-ease(4.5,dt);camP.y+=P.sink;P.side*=1-ease(4,dt);camP.addScaledVector(RT(camQ),-P.side);camP.y=Math.max(camP.y,ground(camP.x,camP.z)+1.6);cam.position.copy(camP);cam.quaternion.copy(camQ);cam.rotateX(-.035);
   if(G.shake>0){const s=G.shake*G.shake;cam.position.addScaledVector(up,rand(-1,1)*s*1.1);cam.position.addScaledVector(RT(camQ),rand(-1,1)*s*1.1);cam.rotateZ(rand(-1,1)*s*.035);G.shake=Math.max(0,G.shake-dt*1.7)}}
 function debris(dt){for(let i=G.falling.length-1;i>=0;i--){const f=G.falling[i];f.t+=dt;f.v.y-=24*dt;f.pos.addScaledVector(f.v,dt);f.o.position.copy(f.pos);f.o.rotateZ(f.spin*dt);f.o.rotateX(-1.1*dt);if((f.s-=dt)<0){f.s=.045;puffs.one(f.pos,V(rand(-2,2),3,rand(-2,2)),.95,1,f.t<.35?'#ffb35c':'#5a5052',-2,.9)}if(f.pos.y<ground(f.pos.x,f.pos.z)+1||f.t>8){puffs.blast(f.pos,10,13,1.2,.7,['#a58a5c','#7f9a3a','#5a5052'],16);sfx.flak(f.pos);scene.remove(f.o);G.falling.splice(i,1)}}
   for(let i=G.seeds.length-1;i>=0;i--){const s=G.seeds[i];s.t+=dt;s.v.y+=(-4.5-s.v.y)*ease(1.4,dt);s.o.position.addScaledVector(s.v,dt);s.o.rotation.set(Math.sin(s.t*1.7)*.22,s.t*.5,Math.cos(s.t*1.4)*.22);if(s.o.position.y<ground(s.o.position.x,s.o.position.z)+2||s.t>26){scene.remove(s.o);G.seeds.splice(i,1)}}}
@@ -4985,7 +5023,7 @@ function step(dt){G.clock+=dt;wind.value=G.clock;
   if(live()){G.time+=dt;G.rowT-=dt}
   if(G.mode=='won'){input.x=input.y=0;input.hold=false}
   if(G.mode=='play'||G.mode=='won')flyMe(dt);if(live()&&!G.over&&!guest())waves(dt);
-  if(G.mode!='title'){NET.mates(dt);for(const a of[...G.foes])flyPilot(a,dt);for(const a of[...G.allies])flyPilot(a,dt);ants(dt);bomber(dt);bombs(dt);bullets.step(dt);camera(dt)}
+  if(G.mode!='title'){NET.mates(dt);for(const a of[...G.foes])flyPilot(a,dt);for(const a of[...G.allies])flyPilot(a,dt);ants(dt);bomber(dt);bombs(dt);cakes(dt);bullets.step(dt);camera(dt)}
   if(G.mode=='down'){P.down-=dt;P.vel.y-=26*dt;P.vel.multiplyScalar(1-.5*dt);P.pos.addScaledVector(P.vel,dt);outOf(P.pos,1);me.position.copy(P.pos);me.body.rotation.z+=dt*8;me.body.rotation.x+=dt*2;if(Math.random()<.7)puffs.one(P.pos,V(0,4,0),1,1,'#5a5052',-2,1);if(P.down<=0&&!G.over){if(coop())comeBack();else lost()}}
   fade(me,P.hide>0);if(G.mode=='title')show(dt);debris(dt);puffs.step(dt);flap(me,G.clock);scarf(G.clock);
   const h=P.pos.y-ground(P.pos.x,P.pos.z);shade.position.set(P.pos.x,ground(P.pos.x,P.pos.z)+.5,P.pos.z);shade.scale.setScalar(clamp(1.6-h/90,.4,1.6));shade.material.opacity=clamp(.42-h/210,.08,.4);noises();
@@ -5055,8 +5093,9 @@ const hud=$('hud'),c2=hud.getContext('2d'),still=matchMedia('(prefers-reduced-mo
 const cue={hit:0,kill:0,arcs:[],hunter:null,huntT:0,tailT:0,toastT:0,banT:0};
 const UI={hit(){cue.hit=.12},kill(){cue.kill=.45},hurt(at){cue.arcs.push({at:at?at.clone():null,t:.9});$('red').style.opacity=.75;setTimeout(()=>$('red').style.opacity=0,90)},
   hunted(a){cue.hunter=a;cue.huntT=1.5;const to=V().subVectors(a.pos,P.pos);if(to.length()<85&&to.normalize().dot(F(P.q))<-.25&&G.clock-cue.tailT>5){cue.tailT=G.clock;this.toast('tail');sfx.tail()}},
-  toast(k){const e=$('toast');e.textContent=T(k);e.classList.toggle('bad',k=='tail');e.classList.add('on');cue.toastT=1.5},
+  toast(k){const e=$('toast');e.textContent=T(k);e.className=k=='tail'?'bad':'';e.classList.add('on');cue.toastT=1.5},
   banner(a,b,n=''){$('bA').textContent=T(a);$('bB').textContent=b?T(b):'';$('ban').className='on';cue.banT=3.2},wave(n){this.banner('wave'+n,'wave'+n+'b')},
+  ace(name){this.toast('ace.'+name);$('toast').classList.add('good')},eat(n){this.toast('cake.eat');$('toast').textContent=T('cake.eat').replace('#',n);$('toast').classList.add('yum');const e=$('hp');e.classList.remove('yum');void e.offsetWidth;e.classList.add('yum')},
   nope(){this.anim('nope')},pop(){this.anim('pop')},anim(c){const b=$('wing');b.classList.remove('pop','nope');void b.offsetWidth;b.classList.add(c)},
   end(won){$('eA').textContent=T(won?'won':'dead');$('eB').textContent=T(won?'wonB':'deadB');const m=Math.floor(G.time/60),s=String(Math.floor(G.time%60)).padStart(2,'0');$('eS').innerHTML=[['kills',G.kills],['time',m+':'+s],['acc',Math.round(100*G.hits/Math.max(1,G.shots))+'%']].map(([k,v])=>`<div><b>${v}</b><span>${T(k)}</span></div>`).join('');$('again').textContent=T(won?'start':'again');$('again').hidden=guest();$('eW').hidden=!guest();$('again').onclick=()=>{sfx.tap();show_(null);begin(won?0:G.wave)};G.lastWon=won;show_('end')}};
 /* panels: one at a time, or none while flying */
@@ -5068,7 +5107,7 @@ function sayOptions(){$('inv').textContent=T(invert?'inverted':'invert');$('flo'
 /* the four heroes: a row to pick from, on the first screen, in the pause menu and with friends */
 const MV={harass:'<circle cx="32" cy="32" r="17"/><path d="M32 6v14M32 44v14M6 32h14M44 32h14"/>',roll:'<path d="M50 40A20 20 0 1 1 50 23"/><path d="M52 8v16H36"/>',drop:'<path d="M14 8h36M32 20v34M17 40l15 15 15-15"/>',hide:'<path d="M6 32c13-20 39-20 52 0-13 20-39 20-52 0z"/><circle cx="32" cy="32" r="6"/><path d="M12 54L52 10"/>'},icon=h=>`<svg class="mv" viewBox="0 0 64 64" aria-hidden="true">${MV[N.heroes[h].move]}</svg>`;
 function sayHeroes(){for(const r of document.querySelectorAll('.heroes')){r.setAttribute('role','group');r.setAttribute('aria-label',T('hero.pick'));r.innerHTML=HEROES.map(h=>`<button data-h="${h}" aria-pressed="${h==P.hero}">${icon(h)}${T('hero.'+h)}</button>`).join('');for(const b of r.children)b.onclick=()=>{sfx.tap();if(b.dataset.h!=P.hero){choose_(b.dataset.h);keep.set('hero',P.hero)}sayHeroes()}}
-  $('knob').innerHTML=icon(P.hero);document.querySelector('.mvT').textContent=T('move.'+P.hero)}
+  $('knob').innerHTML=icon(P.hero);document.querySelector('.mvT').textContent=T('move.'+P.hero);let a=T('aces');if(invert)a=a.replace('↑','*').replace('↓','↑').replace('*','↓');$('acesT').textContent=a}
 const vol={music:1,sfx:1},was={music:1,sfx:1};function sayVolumes(){for(const k of['music','sfx']){$(k+'R').value=Math.round(vol[k]*100);$(k+'N').textContent=Math.round(vol[k]*100)+'%';$(k+'B').textContent=T(vol[k]?'off':'on')}bar.quiet(!vol.music&&!vol.sfx)}
 function setVol(k,v){vol[k]=v;if(v)was[k]=v;Juice.volume(k,v);keep.set(k,v);sayVolumes()}
 function size(){W=innerWidth;H=innerHeight;const d=Math.min(devicePixelRatio||1,2);hud.width=W*d;hud.height=H*d;c2.setTransform(d,0,0,d,0,0);gl.setPixelRatio(Math.min(devicePixelRatio||1,quality[Q]));gl.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();document.body.classList.toggle('low',H<430);document.body.classList.toggle('big3',H<430&&ui>1)}
@@ -5082,15 +5121,18 @@ const inCorner=(x,y)=>floaty&&(lefty?x<W*.5:x>W*.5)&&y>H*.3,landAt=(x,y)=>{const
 function push(x,y){const j=joy();let dx=(x-j.x)/j.r,dy=(y-j.y)/j.r;const d=Math.hypot(dx,dy);if(d>1){dx/=d;dy/=d}stick.dx=dx;stick.dy=dy}
 hud.addEventListener('pointerdown',e=>{Juice.start();if(shown||paused)return;if(e.pointerType=='mouse'&&e.isTrusted&&!onJoy(e)){if(e.button==0){try{hud.setPointerCapture(e.pointerId)}catch{}click=e.pointerId;wingDown(e.timeStamp)}return}const x=e.clientX,y=e.clientY,j=joyHome();if(!stick&&(inCorner(x,y)||Math.hypot(x-j.x,y-j.y)<=j.r*1.4)){try{hud.setPointerCapture(e.pointerId)}catch{}stick={id:e.pointerId,dx:0,dy:0,at:floaty?landAt(x,y):null};push(x,y)}});
 hud.addEventListener('pointermove',e=>{if(stick?.id==e.pointerId)push(e.clientX,e.clientY);else if(e.pointerType=='mouse'&&!stick)aim(e)});for(const n of['pointerup','pointercancel'])hud.addEventListener(n,e=>{if(click==e.pointerId){click=null;wingUp(n=='pointerup',e.timeStamp)}});const drop=e=>{if(stick?.id==e.pointerId)stick=null};for(const n of['pointerup','pointercancel','lostpointercapture'])hud.addEventListener(n,drop);
-/* maneuver joystick: a tap is the signature move, holding it is the burst */
-let press=null;const wingDown=at=>{if(press||shown)return;press={t:0,on:false,at};$('wing').classList.add('down')},wingUp=(ok,at)=>{if(!press)return;if(ok&&(at-press.at)/1000<N.wing.tap+.04)move();press=null;input.hold=false;$('wing').classList.remove('down')};
-{const b=$('wing');b.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});b.addEventListener('pointerdown',e=>{Juice.start();try{b.setPointerCapture(e.pointerId)}catch{}b.dataset.id=e.pointerId;wingDown(e.timeStamp)});const end=ok=>e=>{if(b.dataset.id==e.pointerId)wingUp(ok,e.timeStamp)};b.addEventListener('pointerup',end(true));b.addEventListener('pointercancel',end(false));b.addEventListener('lostpointercapture',end(false));b.addEventListener('contextmenu',e=>e.preventDefault())}
+/* maneuver joystick: a tap is the signature move, holding it is the burst, and pulling it while it bursts is an ace maneuver. Up and down follow the climb setting, like the steering joystick */
+const pull=dir=>{if(!press?.on||press.used)return;if(ace(invert?{up:'down',down:'up'}[dir]||dir:dir))press.used=true};
+function wingPull(x,y){if(!press)return;press.x??=x;press.y??=y;const dx=x-press.x,dy=y-press.y,d=Math.hypot(dx,dy),z=Math.max(.9,ui),far=N.aces.pull*z;press.dx=dx/Math.max(1,d)*Math.min(d,22*z)/z;press.dy=dy/Math.max(1,d)*Math.min(d,22*z)/z;press.far=d>=far;if(d<far*.5&&!P.ace)press.used=false;press.to=d<far?null:Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):dy>0?'down':'up'}
+let press=null,green=false;const wingDown=at=>{if(press||shown)return;press={t:0,on:false,at};$('wing').classList.add('down')},wingUp=(ok,at)=>{if(!press)return;if(ok&&(at-press.at)/1000<N.wing.tap+.04)move();else letGo();press=null;input.hold=false;$('wing').classList.remove('down')};
+{const b=$('wing');b.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});b.addEventListener('pointerdown',e=>{Juice.start();try{b.setPointerCapture(e.pointerId)}catch{}b.dataset.id=e.pointerId;wingDown(e.timeStamp);if(e.isTrusted)wingPull(e.clientX,e.clientY)});b.addEventListener('pointermove',e=>{if(b.dataset.id==e.pointerId)wingPull(e.clientX,e.clientY)});const end=ok=>e=>{if(b.dataset.id==e.pointerId)wingUp(ok,e.timeStamp)};b.addEventListener('pointerup',end(true));b.addEventListener('pointercancel',end(false));b.addEventListener('lostpointercapture',end(false));b.addEventListener('contextmenu',e=>e.preventDefault())}
 function lift(){stick=mouse=click=null;moved=0;desk.lift();wingUp(false);for(const k in keys)keys[k]=0}
-const keys={},STEER=/^(Key[WASD]|Arrow)/;addEventListener('keydown',e=>{if(shown||e.repeat)return;keys[e.code]=1;if(STEER.test(e.code)){mouse=null;moved=0}});addEventListener('keyup',e=>{keys[e.code]=0});
+/* with a keyboard: hold to speed, then an arrow is the pull (or WASD, when the mouse steers) */
+const PULL={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',KeyW:'up',KeyS:'down',KeyA:'left',KeyD:'right'};const keys={},STEER=/^(Key[WASD]|Arrow)/;addEventListener('keydown',e=>{if(shown||e.repeat)return;const to=press?.on&&PULL[e.code];if(to&&(mouse||e.code.startsWith('Arrow'))){press.used=!!P.ace;pull(to);return}keys[e.code]=1;if(STEER.test(e.code)){mouse=null;moved=0}});addEventListener('keyup',e=>{keys[e.code]=0});
 /* keys press the same buttons (Cartridge part desktop-controls) */
 const DONE={Enter:'.pan:not([hidden]) .close',Escape:'.pan:not([hidden]) .close'},desk=Desktop({keys:()=>({title:{Enter:['#wake','#go']},pause:{Enter:'#res',Escape:'#res',KeyP:'#res'},setP:DONE,sndP:DONE,coopP:{Enter:'#cGo',Escape:'#cBack'},end:{Enter:'#again',Escape:'#home2'}})[shown]||(shown?{}:{Space:{hold:'#wing'},Escape:'#pz',KeyP:'#pz'}),
   spots:[{keys:['KeyW','KeyA','KeyS','KeyD'],at:()=>{if(shown||G.mode!='play')return null;const j=joyHome();return{x:j.x,y:j.y+j.r}}}]});
-function read(dt){const s=stick||mouse;let x=s?.dx||0,y=-(s?.dy||0);if(keys.KeyA||keys.ArrowLeft)x-=1;if(keys.KeyD||keys.ArrowRight)x+=1;if(keys.KeyW||keys.ArrowUp)y+=1;if(keys.KeyS||keys.ArrowDown)y-=1;input.x=clamp(x,-1,1);input.y=clamp(invert?-y:y,-1,1);if(press){press.t+=dt;if(press.t>=N.wing.tap)press.on=input.hold=true}}
+function read(dt){const s=stick||mouse;let x=s?.dx||0,y=-(s?.dy||0);if(keys.KeyA||keys.ArrowLeft)x-=1;if(keys.KeyD||keys.ArrowRight)x+=1;if(keys.KeyW||keys.ArrowUp)y+=1;if(keys.KeyS||keys.ArrowDown)y-=1;input.x=clamp(x,-1,1);input.y=clamp(invert?-y:y,-1,1);if(press){press.t+=dt;if(press.t>=N.wing.tap){press.on=input.hold=true;if(press.to&&P.burst)pull(press.to)}}}
 /* instruments drawn over the yard */
 const INK='#fff4dc',GOLD='#ffd23c',RED='#ff3a24',DARK='rgba(28,24,38,.62)';const spot=V();
 function line(w,c,draw){for(const[k,s]of[[w+3,DARK],[w,c]]){c2.lineWidth=k;c2.strokeStyle=s;c2.beginPath();draw();c2.stroke()}}
@@ -5103,19 +5145,23 @@ function instruments(dt){c2.clearRect(0,0,W,H);if(shown&&shown!='pause'||G.mode=
           else{c2.fillStyle=RED;c2.strokeStyle=DARK;c2.lineWidth=3;c2.beginPath();const y=s.y-z-4,w=6*k;c2.moveTo(s.x-w,y-w*1.3);c2.lineTo(s.x+w,y-w*1.3);c2.lineTo(s.x,y);c2.closePath();c2.stroke();c2.fill()}}
       else if(!gun||cue.hunter==f&&cue.huntT>0)far.push([f,s,d])}
     far.sort((a,b)=>a[2]-b[2]);const cx=W/2,cy=H/2;for(const[f,s,d]of far.slice(0,4)){let dx=s.x-cx,dy=s.y-cy;if(s.back){dx=-dx;dy=-dy}const a=Math.atan2(dy,dx),hot=cue.hunter==f&&cue.huntT>0,ex=Math.min(W*.42,H*.62),ey=Math.min(H*.36,W*.62),x=cx+Math.cos(a)*ex,y=cy+Math.sin(a)*ey,w=(hot?17:11)*k*(d<60?1.15:1);if(hot&&G.clock*7%2<.7)continue;c2.save();c2.translate(x,y);c2.rotate(a);c2.beginPath();c2.moveTo(w,0);c2.lineTo(-w*.7,-w*.85);c2.lineTo(-w*.3,0);c2.lineTo(-w*.7,w*.85);c2.closePath();c2.lineWidth=4;c2.strokeStyle=DARK;c2.stroke();c2.fillStyle=RED;c2.fill();c2.restore()}
+    // cake: where to eat, when you need it
+    if(P.hp<N.player.hp*N.cake.show){const C=G.cakes.filter(c=>c.gone<=0).map(c=>[c,c.pos.distanceTo(P.pos),screen(c.pos)]).sort((a,b)=>a[1]-b[1]).slice(0,3);C.forEach(([c,d,s],i)=>{let x=s.x,y=s.y-34*k*Math.min(1,60/d)-12*k;if(!s.on){if(i)return;let dx=s.x-cx,dy=s.y-cy;if(s.back){dx=-dx;dy=-dy}const a=Math.atan2(dy,dx);x=cx+Math.cos(a)*Math.min(W*.36,H*.55);y=cy+Math.sin(a)*Math.min(H*.3,W*.55)}
+      const q=(i?.8:1)*k*(s.on?1:1.15);for(const[w,h,o,f]of[[13,6,5,'#ff7fb8'],[9,5.5,-2,'#ff9ccb'],[5.5,5,-8.5,'#ff7fb8'],[2.8,2.8,-14,'#e2203c']]){c2.beginPath();c2.ellipse(x,y+o*q,w*q,h*q,0,0,7);c2.lineWidth=3;c2.strokeStyle=DARK;c2.stroke();c2.fillStyle=f;c2.fill()}})}
     for(const m of G.mates)if(m.hp>0&&m.o.visible){const s=screen(m.pos);if(!s.on)continue;const w=7*k,y=s.y-20*k;c2.fillStyle=SCARVES[m.pid];c2.strokeStyle=DARK;c2.lineWidth=3;c2.beginPath();c2.moveTo(s.x-w,y-w*1.3);c2.lineTo(s.x+w,y-w*1.3);c2.lineTo(s.x,y);c2.closePath();c2.stroke();c2.fill()}
     // crosshair: where the bug points, so it drifts while you turn
     const a=screen(V().copy(F(P.q)).multiplyScalar(80).add(P.pos)),lock=!!P.target,r=(lock?19:24)*k+(P.flash>0?3:0),col=lock?GOLD:INK;line(lock?3.2:2.6,col,()=>{for(let i=0;i<4;i++){const t=i*Math.PI/2+Math.PI/4;c2.moveTo(a.x+Math.cos(t-.55)*r,a.y+Math.sin(t-.55)*r);c2.arc(a.x,a.y,r,t-.55,t+.55)}});c2.beginPath();c2.arc(a.x,a.y,3*k,0,7);c2.lineWidth=3;c2.strokeStyle=DARK;c2.stroke();c2.fillStyle=col;c2.fill();
     if(cue.hit>0||cue.kill>0){const big=cue.kill>0,q=(big?13:7)*k,o=(big?26:13)*k;line(big?4.4:2.8,big?RED:'#fff',()=>{for(const[u,v]of[[1,1],[-1,1],[1,-1],[-1,-1]]){c2.moveTo(a.x+u*o,a.y+v*o);c2.lineTo(a.x+u*(o+q),a.y+v*(o+q))}})}
     for(const h of cue.arcs){let t=-Math.PI/2;if(h.at){const v=V().subVectors(h.at,P.pos).applyQuaternion(TQ.copy(cam.quaternion).invert());t=Math.atan2(v.x,-v.z)-Math.PI/2}c2.globalAlpha=Math.min(1,h.t*1.6);c2.lineWidth=11*k;c2.strokeStyle=RED;c2.beginPath();c2.arc(cx,cy,Math.min(W,H)*.32,t-.33,t+.33);c2.stroke();c2.globalAlpha=1}}
   if(G.mode=='play'){const j=joy(),on=!!stick;c2.globalAlpha=on?1:.75;c2.beginPath();c2.arc(j.x,j.y,j.r,0,7);c2.fillStyle='rgba(28,24,38,.4)';c2.fill();c2.lineWidth=2.5;c2.strokeStyle='rgba(255,244,220,.6)';c2.stroke();const s=stick||mouse,kx=j.x+(s?.dx||0)*j.r*.62,ky=j.y+(s?.dy||0)*j.r*.62;c2.beginPath();c2.arc(kx,ky,j.r*.42,0,7);c2.fillStyle=on?GOLD:INK;c2.fill();c2.lineWidth=2;c2.strokeStyle=DARK;c2.stroke();c2.globalAlpha=1}}
-let seen='';function panel(dt){for(const k of['hit','kill','huntT'])cue[k]-=dt;for(const h of cue.arcs)h.t-=dt;cue.arcs=cue.arcs.filter(h=>h.t>0);if(cue.toastT>0&&(cue.toastT-=dt)<=0)$('toast').classList.remove('on');if(cue.banT>0&&(cue.banT-=dt)<=0)$('ban').className='';
-  const w=N.waves[G.wave],B=G.beetle,guns=G.guns.filter(g=>g.hp>0).length,flies=G.foes.length+G.toCome,key=[Math.ceil(P.hp),flies,guns,B&&Math.ceil(B.hp),lang,Math.round(P.energy*60),P.tired,P.hero,Math.round(P.cool*12),busy()].join();if(key==seen)return;seen=key;$('hpF').style.width=P.hp/N.player.hp*100+'%';$('hp').classList.toggle('bad',P.hp<30);$('oF').hidden=!flies;$('oF').textContent=T('flies')+' '+flies;$('oG').hidden=!guns;$('oG').textContent=T('guns')+' '+guns;$('boss').hidden=!B;if(B)$('bossF').style.width=Math.max(0,B.hp)/N.beetle.hp*100+'%';$('ring').style.strokeDashoffset=100*(1-P.energy);$('knob').style.setProperty('--c',100*(1-P.cool/((mine().cool||1)+(mine().move=='hide'?mine().time:0)))+'%');$('wing').classList.toggle('on',busy());$('wing').classList.toggle('cost',!mine().cool||P.tired);$('wing').classList.toggle('off',P.tired||!canMove())}
+let seen='';function panel(dt){{const b=$('wing').classList,a=P.ace,now=!!a&&a.clean==null&&inWindow();b.toggle('fast',!!press?.on&&P.burst);b.toggle('ace',!!a&&a.clean==null);b.toggle('now',now);if(now&&!green){sfx.open();UI.toast('ace.now');$('toast').classList.add('good')}green=now;$('knob').style.transform=press?.dx!=null?`translate(${press.dx}px,${press.dy}px)`:'';if(a){const k=Math.min(1,a.t/(a.T*(1-N.aces.window)));$('timer').style.transform=`scale(${1.35-.67*k})`}}
+  for(const k of['hit','kill','huntT'])cue[k]-=dt;for(const h of cue.arcs)h.t-=dt;cue.arcs=cue.arcs.filter(h=>h.t>0);if(cue.toastT>0&&(cue.toastT-=dt)<=0)$('toast').classList.remove('on');if(cue.banT>0&&(cue.banT-=dt)<=0)$('ban').className='';
+  const w=N.waves[G.wave],B=G.beetle,guns=G.guns.filter(g=>g.hp>0).length,flies=G.foes.length+G.toCome,key=[Math.ceil(P.hp),flies,guns,B&&Math.ceil(B.hp),lang,Math.round(P.energy*60),P.tired,P.hero,Math.round(P.cool*12),busy()].join();if(key==seen)return;seen=key;$('hpF').style.width=P.hp/N.player.hp*100+'%';$('hp').classList.toggle('bad',P.hp<30);$('oF').hidden=!flies;$('oF').textContent=T('flies')+' '+flies;$('oG').hidden=!guns;$('oG').textContent=T('guns')+' '+guns;$('boss').hidden=!B;if(B)$('bossF').style.width=Math.max(0,B.hp)/N.beetle.hp*100+'%';$('ring').style.strokeDashoffset=100*(1-P.energy);$('knob').style.setProperty('--c',100*(1-P.cool/((mine().cool||1)+(mine().move=='drop'?0:mine().time||0)))+'%');$('wing').classList.toggle('on',busy());$('wing').classList.toggle('cost',!mine().cool||P.tired);$('wing').classList.toggle('off',P.tired||!canMove())}
 
 const quality=[2,1.5,1.2,1];let Q=1;const gl=new THREE.WebGLRenderer({canvas:$('yard'),antialias:true,powerPreference:'high-performance'});gl.outputColorSpace=THREE.SRGBColorSpace;
 bar=TopBar($('bar'),{keep:'flyz',language(){sfx.tap();lang=lang=='pt'?'en':'pt';keep.set('lang',lang);words()},side(s){lefty=s=='left';document.body.classList.toggle('lefty',lefty);if(bar)sayOptions()},settings:()=>open_('setP'),sound:()=>open_('sndP'),onSize(n,z){ui=z;if(bar)sayOptions()}});
 choose_(keep.get('hero'));lang=keep.get('lang')=='en'?'en':'pt';for(const k of['music','sfx']){const v=keep.get(k);if(v!=null)vol[k]=+v;if(vol[k])was[k]=vol[k];Juice.volume(k,vol[k]);$(k+'R').oninput=e=>setVol(k,e.target.value/100);$(k+'R').onchange=()=>k=='sfx'&&sfx.kill(P.pos,2);$(k+'B').onclick=()=>{setVol(k,vol[k]?0:was[k]||1);sfx.tap()}}words();
-$('inv').onclick=()=>{invert=!invert;keep.set('invert',invert?1:0);sfx.tap();sayOptions()};$('flo').onclick=()=>{floaty=!floaty;keep.set('float',floaty?1:0);sfx.tap();sayOptions()};$('sideP').onclick=()=>{bar.side(lefty?'right':'left');sfx.tap()};for(const b of document.querySelectorAll('#sizeP button'))b.onclick=()=>{bar.size(b.dataset.s);sfx.tap()};
+$('inv').onclick=()=>{invert=!invert;keep.set('invert',invert?1:0);sfx.tap();sayOptions();sayHeroes()};$('flo').onclick=()=>{floaty=!floaty;keep.set('float',floaty?1:0);sfx.tap();sayOptions()};$('sideP').onclick=()=>{bar.side(lefty?'right':'left');sfx.tap()};for(const b of document.querySelectorAll('#sizeP button'))b.onclick=()=>{bar.size(b.dataset.s);sfx.tap()};
 
 /* full screen, as in Tiny Last Camp: on by default from the first tap that starts a game, and the choice is remembered. Some browsers (iPhone Safari) never allow it for a page */
 const page_=document.documentElement,fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),fsGo=page_.requestFullscreen||page_.webkitRequestFullscreen;var fsNone=!fsGo||!(document.fullscreenEnabled??document.webkitFullscreenEnabled);
